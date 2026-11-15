@@ -474,7 +474,7 @@ Truy cập giao diện Web kiểm duyệt tại: `http://localhost:8000/` (hoặ
   <img src="assets/logo.svg" alt="Traffic AI Emblem" width="75" />
   <br />
   <h2 style="margin-bottom: 4px; letter-spacing: 1.5px;">LÊ HOÀNG HÀ</h2>
-  <p><strong>Tác Giả &amp; Kỹ Sư Trưởng Phát Triển Hệ Thống</strong></p>
+  <p><strong>Tác Giả</strong></p>
 
   <p>
     <a href="https://github.com/lehoangha1994"><img src="https://img.shields.io/badge/GitHub-lehoangha1994-0E4A63?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
