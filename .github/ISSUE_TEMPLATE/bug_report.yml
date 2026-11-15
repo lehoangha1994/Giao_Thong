@@ -1,0 +1,37 @@
+name: "🐛 Báo cáo Lỗi / Bug Report"
+description: "Báo cáo lỗi phát sinh trong luồng xử lý hoặc kiểm thử hệ thống"
+title: "[BUG] <Mô tả ngắn gọn lỗi>"
+labels: ["type:bug", "status:ready"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cảm ơn bạn đã báo cáo lỗi. Vui lòng cung cấp chi tiết tái lập để khắc phục nhanh chóng.
+  - type: textarea
+    id: description
+    attributes:
+      label: "Mô tả lỗi"
+      description: "Mô tả rõ ràng hiện tượng lỗi xảy ra."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Các bước tái lập lỗi"
+      description: "1. Chạy lệnh...\n2. Với cấu hình...\n3. Quan sát thấy..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Hành vi kỳ vọng"
+      description: "Hệ thống cần hoạt động như thế nào theo tài liệu đặc tả?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Môi trường thực thi"
+      description: "OS, Python version, CUDA version, Commit hash..."
+    validations:
+      required: false

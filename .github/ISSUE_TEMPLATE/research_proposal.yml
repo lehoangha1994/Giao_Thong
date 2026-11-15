@@ -1,0 +1,26 @@
+name: "🔬 Đề xuất Thực nghiệm Nghiên cứu / Research Proposal"
+description: "Đề xuất và thiết kế thực nghiệm khoa học trong đồ án (E01–E12)"
+title: "[RESEARCH] <Câu hỏi nghiên cứu hoặc giả thuyết đối chứng>"
+labels: ["type:research", "status:ready"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: "Câu hỏi nghiên cứu & Động lực"
+      description: "Thực nghiệm này trả lời câu hỏi gì trong đồ án?"
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: "Giả thuyết & Phương pháp Đối chứng"
+      description: "Baseline là gì? Phương pháp đề xuất là gì? Các biến kiểm soát?"
+    validations:
+      required: true
+  - type: textarea
+    id: dataset_metric
+    attributes:
+      label: "Tập dữ liệu & Chỉ số Đo lường (Metrics)"
+      description: "Tập dữ liệu kiểm thử, cách chia split, chỉ số định lượng (Precision, Recall, F1, FPS...)"
+    validations:
+      required: true

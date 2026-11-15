@@ -1,0 +1,55 @@
+name: "🛠️ Công việc Kỹ thuật / Implementation Task"
+description: "Tạo issue triển khai kỹ thuật tuân thủ quy chuẩn quản trị dự án Traffic AI"
+title: "[TASK] <Tên công việc hoặc gói chức năng>"
+labels: ["type:feature", "status:ready"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Vui lòng điền đầy đủ các thông tin theo mẫu 14 mục chuẩn kỹ thuật để đảm bảo tính sẵn sàng triển khai (Definition of Ready).
+  - type: textarea
+    id: context_objective
+    attributes:
+      label: "1. Bối cảnh & Mục tiêu"
+      description: "Giải thích lý do công việc tồn tại và kết quả cụ thể mong đợi."
+      placeholder: "Ví dụ: Hệ thống cần chuẩn hóa schema FrameRecord..."
+    validations:
+      required: true
+  - type: textarea
+    id: source_of_truth
+    attributes:
+      label: "2. Nguồn Đặc tả (Source of Truth)"
+      description: "Tài liệu, mục, mã yêu cầu (FR/E/T) hoặc quyết định kiến trúc liên quan."
+      placeholder: "- Nguồn tài liệu: Docs/04_system_architecture.md\n- Mã truy vết: FR01, T12"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "3. Phạm vi (In Scope / Out of Scope)"
+      description: "Phân định rõ những gì thuộc phạm vi giải quyết và những gì nằm ngoài phạm vi."
+    validations:
+      required: true
+  - type: textarea
+    id: technical_requirements
+    attributes:
+      label: "4. Yêu cầu Kỹ thuật & Hợp đồng Giao diện"
+      description: "Hợp đồng dữ liệu, inputs/outputs, xử lý lỗi, ràng buộc tài nguyên..."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: "5. Tiêu chí Chấp nhận (Acceptance Criteria)"
+      description: "Các điều kiện kiểm chứng đo đếm được (dạng checklist hoặc Given/When/Then)."
+      placeholder: "- [ ] Given ... When ... Then ...\n- [ ] Kiểm thử tự động đạt 100% PASS."
+    validations:
+      required: true
+  - type: textarea
+    id: verification_dependencies
+    attributes:
+      label: "6. Kiểm thử & Phụ thuộc"
+      description: "Phương pháp kiểm thử (unit, integration, regression), lệnh chạy và các issue phụ thuộc."
+      placeholder: "- Lệnh kiểm thử: pytest tests/unit/...\n- Depends on:\n- Blocks:"
+    validations:
+      required: true
