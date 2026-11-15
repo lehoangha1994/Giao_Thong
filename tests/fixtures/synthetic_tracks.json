@@ -1,0 +1,102 @@
+{
+  "t01_red_light_valid": {
+    "track_id": 101,
+    "vehicle_class": "motorcycle",
+    "description": "T01: Xe cat qua vach luc den do co du lich su quan sat",
+    "trajectory": [
+      {"seq": 50, "ts": 2.0, "point": [500.0, 400.0], "bbox": [480, 360, 520, 400]},
+      {"seq": 55, "ts": 2.2, "point": [500.0, 440.0], "bbox": [480, 400, 520, 440]},
+      {"seq": 60, "ts": 2.4, "point": [500.0, 480.0], "bbox": [480, 440, 520, 480]},
+      {"seq": 65, "ts": 2.6, "point": [500.0, 520.0], "bbox": [480, 480, 520, 520]},
+      {"seq": 70, "ts": 2.8, "point": [500.0, 560.0], "bbox": [480, 520, 520, 560]},
+      {"seq": 75, "ts": 3.0, "point": [500.0, 600.0], "bbox": [480, 560, 520, 600]},
+      {"seq": 90, "ts": 3.6, "point": [500.0, 680.0], "bbox": [480, 640, 520, 680]},
+      {"seq": 100, "ts": 4.0, "point": [500.0, 750.0], "bbox": [480, 710, 520, 750]}
+    ]
+  },
+  "t02_green_then_red": {
+    "track_id": 102,
+    "vehicle_class": "car",
+    "description": "T02: Xe cat qua vach luc den XANH, den chuyen DO khi xe da qua vach",
+    "trajectory": [
+      {"seq": 10, "ts": 0.4, "point": [600.0, 420.0], "bbox": [560, 370, 640, 420]},
+      {"seq": 15, "ts": 0.6, "point": [600.0, 470.0], "bbox": [560, 420, 640, 470]},
+      {"seq": 20, "ts": 0.8, "point": [600.0, 530.0], "bbox": [560, 480, 640, 530]},
+      {"seq": 25, "ts": 1.0, "point": [600.0, 590.0], "bbox": [560, 540, 640, 590]},
+      {"seq": 50, "ts": 2.0, "point": [600.0, 650.0], "bbox": [560, 600, 640, 650]}
+    ]
+  },
+  "t03_stopped_jitter": {
+    "track_id": 103,
+    "vehicle_class": "motorcycle",
+    "description": "T03: Xe dung han truoc vach dung, box dao dong nhe khong giao cat",
+    "trajectory": [
+      {"seq": 40, "ts": 1.6, "point": [700.0, 485.0], "bbox": [680, 445, 720, 485]},
+      {"seq": 45, "ts": 1.8, "point": [700.0, 492.0], "bbox": [680, 452, 720, 492]},
+      {"seq": 50, "ts": 2.0, "point": [700.0, 488.0], "bbox": [680, 448, 720, 488]},
+      {"seq": 55, "ts": 2.2, "point": [700.0, 491.0], "bbox": [680, 451, 720, 491]},
+      {"seq": 60, "ts": 2.4, "point": [700.0, 489.0], "bbox": [680, 449, 720, 489]}
+    ]
+  },
+  "t04_appeared_after_line": {
+    "track_id": 104,
+    "vehicle_class": "car",
+    "description": "T04: Xe xuat hien lan dau ngay sau vach dung, thieu lich su quan sat",
+    "trajectory": [
+      {"seq": 70, "ts": 2.8, "point": [800.0, 530.0], "bbox": [760, 480, 840, 530]},
+      {"seq": 75, "ts": 3.0, "point": [800.0, 580.0], "bbox": [760, 530, 840, 580]}
+    ]
+  },
+  "t05_wrong_way_short": {
+    "track_id": 105,
+    "vehicle_class": "motorcycle",
+    "description": "T05: Xe nhich lui nhe duoi nguong khoang cach va thoi gian",
+    "trajectory": [
+      {"seq": 10, "ts": 0.4, "point": [300.0, 500.0], "bbox": [280, 460, 320, 500]},
+      {"seq": 15, "ts": 0.6, "point": [300.0, 510.0], "bbox": [280, 470, 320, 510]},
+      {"seq": 20, "ts": 0.8, "point": [300.0, 515.0], "bbox": [280, 475, 320, 515]}
+    ]
+  },
+  "t06_wrong_way_valid": {
+    "track_id": 106,
+    "vehicle_class": "motorcycle",
+    "description": "T06: Xe di nguoc chieu du khoang cach va thoi gian duy tri",
+    "trajectory": [
+      {"seq": 10, "ts": 0.4, "point": [350.0, 400.0], "bbox": [330, 360, 370, 400]},
+      {"seq": 25, "ts": 1.0, "point": [350.0, 460.0], "bbox": [330, 420, 370, 460]},
+      {"seq": 40, "ts": 1.6, "point": [350.0, 520.0], "bbox": [330, 480, 370, 520]},
+      {"seq": 55, "ts": 2.2, "point": [350.0, 580.0], "bbox": [330, 540, 370, 580]},
+      {"seq": 70, "ts": 2.8, "point": [350.0, 650.0], "bbox": [330, 610, 370, 650]}
+    ]
+  },
+  "t07_valid_turn": {
+    "track_id": 107,
+    "vehicle_class": "car",
+    "description": "T07: Xe re phai hop le tai nhanh duong cho phep",
+    "trajectory": [
+      {"seq": 10, "ts": 0.4, "point": [400.0, 400.0], "bbox": [360, 350, 440, 400]},
+      {"seq": 20, "ts": 0.8, "point": [430.0, 410.0], "bbox": [390, 360, 470, 410]},
+      {"seq": 30, "ts": 1.2, "point": [470.0, 415.0], "bbox": [430, 365, 510, 415]},
+      {"seq": 40, "ts": 1.6, "point": [520.0, 418.0], "bbox": [480, 368, 560, 418]}
+    ]
+  },
+  "t09_two_adjacent_vehicles": {
+    "vehicle_A": {
+      "track_id": 1091,
+      "passage_id": "PSG_A",
+      "trajectory": [
+        {"seq": 50, "ts": 2.0, "point": [400.0, 440.0], "bbox": [380, 400, 420, 440]},
+        {"seq": 60, "ts": 2.4, "point": [400.0, 520.0], "bbox": [380, 480, 420, 520]}
+      ]
+    },
+    "vehicle_B": {
+      "track_id": 1092,
+      "passage_id": "PSG_B",
+      "trajectory": [
+        {"seq": 50, "ts": 2.0, "point": [460.0, 440.0], "bbox": [440, 400, 480, 440]},
+        {"seq": 60, "ts": 2.4, "point": [460.0, 520.0], "bbox": [440, 480, 480, 520]}
+      ]
+    }
+  }
+}
+

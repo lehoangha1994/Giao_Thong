@@ -1,0 +1,51 @@
+# Mẫu minh họa: thay tọa độ theo video thật trước khi phân tích.
+camera_id: "CAM_INTERSECTION_01"
+camera_name: "Nga tu Dai Co Viet - Giai Phong"
+version: 1
+coordinate_system: "pixel_xyxy" # Điểm và bbox theo pixel của resolution bên dưới
+resolution:
+  width: 1920
+  height: 1080
+fps: 25.0                      # FPS tham khảo; video cung cấp metadata thực tế
+
+# Đa giác vùng quan tâm; mỗi vùng ít nhất ba điểm khác nhau.
+roi_polygons:
+  - id: "ROI_MAIN_JUNCTION"
+    name: "Khu vuc nut giao chinh"
+    points:
+      - [200, 300]
+      - [1720, 300]
+      - [1850, 1050]
+      - [100, 1050]
+
+# Vạch hữu hạn và vector quy ước hướng inbound.
+counting_lines:
+  - id: "LINE_STOP_INBOUND"
+    name: "Vach dung chieu vao giao lo"
+    line_segment:
+      p1: [300, 750]
+      p2: [1600, 750]
+    direction_vector: [0, 1]  # Hướng từ trên xuống dưới
+    applied_classes: ["motorcycle", "car", "bus", "truck"]
+
+# ROI đèn phải gắn với đúng vạch/luồng, không dùng một tín hiệu cho mọi hướng.
+traffic_lights:
+  - id: "TL_EAST_WEST"
+    name: "Cum den huong Dong - Tay"
+    roi_bbox: [1500, 100, 1580, 260] # [x1, y1, x2, y2]
+    applied_counting_lines: ["LINE_STOP_INBOUND"]
+
+# Bản khung dùng khoảng cách pixel, chưa có phép hiệu chỉnh sang mét.
+wrong_way_zones:
+  - id: "ZONE_ONE_WAY_NORTH"
+    name: "Lop duong mot chieu huong Bac"
+    allowed_direction_vector: [0, -1] # Hướng từ dưới lên trên
+    angle_tolerance_degrees: 45.0
+    min_distance_pixels: 80.0   # Ngưỡng ví dụ, cần đánh giá theo camera
+    min_duration_seconds: 1.5
+    polygon:
+      - [200, 400]
+      - [700, 400]
+      - [600, 950]
+      - [150, 950]
+

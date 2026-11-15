@@ -1,0 +1,28 @@
+# Thị giác máy tính: mảng ảnh, codec video và suy luận mô hình
+numpy>=1.24.0,<2.0.0
+opencv-python>=4.8.0
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.1.0
+
+# Máy chủ: HTTP API, validation request và cấu hình môi trường
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-multipart>=0.0.6
+
+# Persistence: ORM, migration và driver PostgreSQL (SQLite có trong Python)
+sqlalchemy>=2.0.25
+alembic>=1.13.1
+psycopg2-binary>=2.9.9
+
+# Cấu hình: đọc YAML và .env, không lưu bí mật vào mã nguồn
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+
+# Kiểm thử: pytest và HTTP client cho integration test
+pytest>=7.4.4
+pytest-asyncio>=0.23.0
+httpx>=0.26.0
+

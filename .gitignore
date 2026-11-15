@@ -1,0 +1,67 @@
+# Python: bytecode và môi trường riêng của máy phát triển
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+.env
+.venv/
+venv/
+ENV/
+
+# Đầu ra đóng gói và thư viện cài đặt cục bộ
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Cache kiểm thử, báo cáo coverage và dependency kiểm thử tạm
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.test-deps/
+
+# Storage & Media Artifacts (Tuyệt đối không commit video thô và media lên git)
+storage/
+runs/
+uploads/
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.jpg
+*.jpeg
+*.png
+
+# Binaries & Installers
+*.exe
+*.msi
+*.dll
+*.iso
+*.bin
+
+# Deep Learning Weights & Checkpoints
+*.pt
+*.pth
+*.onnx
+*.engine
+models/*.pt
+
+# Tệp phụ do hệ điều hành tạo
+.DS_Store
+Thumbs.db
+desktop.ini
+

@@ -1,0 +1,4 @@
+# Cấu hình công cụ dùng chung; dependency runtime tiếp tục ở requirements.txt.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

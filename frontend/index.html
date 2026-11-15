@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<!--
+  BẢN THIẾT KẾ GIAO DIỆN: xe, đèn, hồ sơ, biển số và chỉ số bên dưới đều mô phỏng.
+  Trang chưa gọi API, chưa chạy YOLO/tracking và chưa đọc video/bằng chứng thực tế.
+  Các nút thao tác chỉ thay đổi trạng thái trong trình duyệt, không ghi cơ sở dữ liệu.
+-->
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ thống Giám sát & Phân tích Giao thông Thông minh AI</title>
+  <!-- Thư viện trình bày từ CDN; cần Internet để tải đầy đủ kiểu chữ và biểu tượng. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Hiệu ứng cảnh báo dùng cho bản xem trước; không biểu thị sự kiện AI thực. */
+    @keyframes pulse-red {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .animate-pulse-red {
+      animation: pulse-red 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+
+  <!-- Thanh đầu trang: nhận diện hệ thống và trạng thái bản thiết kế giao diện. -->
+  <header class="bg-slate-800 border-b border-slate-700 px-6 py-4 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center space-x-3">
+      <div class="bg-blue-600 text-white p-2.5 rounded-lg shadow-lg shadow-blue-500/30">
+        <i class="fa-solid fa-traffic-light text-xl"></i>
+      </div>
+      <div>
+        <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+          HỆ THỐNG GIÁM SÁT GIAO THÔNG AI
+          <span class="text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">
+            Giao diện mô phỏng
+          </span>
+        </h1>
+        <p class="text-xs text-slate-400">AI Based Intelligent Traffic Monitoring & Analysis System</p>
+      </div>
+    </div>
+    
+    <div class="flex items-center space-x-4">
+      <div class="hidden md:flex items-center space-x-2 bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-700/60 text-xs">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-slate-300 font-medium">CAM 01: Ngã tư Giải Phóng - Đại Cồ Việt</span>
+      </div>
+      <div class="flex items-center space-x-2 text-xs bg-blue-950/60 text-blue-300 border border-blue-800/50 px-3 py-1.5 rounded-lg">
+        <i class="fa-solid fa-microchip"></i>
+        <span>YOLOv8s + ByteTrack</span>
+      </div>
+      <button onclick="refreshData()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1.5">
+        <i class="fa-solid fa-rotate-right"></i> Làm mới
+      </button>
+    </div>
+  </header>
+
+  <!-- Bố cục chính: vùng xem minh họa bên trái và hồ sơ duyệt mẫu bên phải. -->
+  <main class="flex-1 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Cột trái: Canvas mô phỏng phương tiện và các chỉ số camera viết sẵn. -->
+    <div class="lg:col-span-8 flex flex-col space-y-6">
+
+      <!-- Khung xem mẫu; nhãn LIVE/FPS/PTS là nội dung minh họa, chưa đo từ nguồn. -->
+      <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden shadow-2xl flex flex-col">
+        <div class="bg-slate-950/80 px-4 py-2.5 border-b border-slate-700 flex items-center justify-between text-xs">
+          <div class="flex items-center space-x-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+            <span class="font-semibold text-slate-200">LIVE FEED • 1080p @ 25 FPS</span>
+            <span class="text-slate-500">|</span>
+            <span class="text-slate-400" id="live-pts">PTS: 00:02:14.480</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <span class="text-xs text-amber-400 bg-amber-950/40 px-2 py-0.5 rounded border border-amber-800/40">
+              <i class="fa-solid fa-draw-polygon"></i> ROI: Active
+            </span>
+            <span class="text-xs text-rose-400 bg-rose-950/40 px-2 py-0.5 rounded border border-rose-800/40">
+              <i class="fa-solid fa-ban"></i> Đèn: <strong id="traffic-light-status">ĐỎ (RED)</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Canvas vẽ hình chữ nhật chuyển động; không phát video camera thật. -->
+        <div class="relative w-full aspect-video bg-slate-950 flex items-center justify-center overflow-hidden">
+          <canvas id="trafficCanvas" width="960" height="540" class="w-full h-full object-contain"></canvas>
+
+          <!-- Thẻ thông tin mẫu: số track và tốc độ xử lý chưa lấy từ backend. -->
+          <div class="absolute top-4 left-4 bg-slate-900/90 border border-slate-700 px-3 py-1.5 rounded-lg text-xs flex flex-col space-y-1 shadow-lg backdrop-blur">
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-slate-400">Đang theo dõi:</span>
+              <span class="font-bold text-emerald-400" id="active-tracks-count">8 xe</span>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-slate-400">Tốc độ xử lý:</span>
+              <span class="font-bold text-sky-400">38.4 FPS (Realtime)</span>
+            </div>
+          </div>
+
+          <!-- Banner minh họa được bật bằng nút thử, không nhận kết quả từ rule engine. -->
+          <div id="violation-alert" class="absolute top-4 right-4 bg-red-600/90 text-white border border-red-400 px-4 py-2 rounded-lg text-xs font-bold shadow-xl flex items-center gap-2 transform transition-all duration-300 opacity-0 translate-y-[-10px]">
+            <i class="fa-solid fa-triangle-exclamation text-lg animate-bounce"></i>
+            <div>
+              <div>PHÁT HIỆN NGHI VẤN VƯỢT ĐÈN ĐỎ!</div>
+              <div class="text-[10px] font-normal opacity-90" id="violation-alert-desc">Xe máy #101 cắt vạch dừng khi đèn đỏ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nút điều khiển chuyển động và kịch bản mô phỏng trong trình duyệt. -->
+        <div class="bg-slate-950 px-4 py-3 border-t border-slate-700/80 flex items-center justify-between text-xs">
+          <div class="flex items-center space-x-3">
+            <button id="toggle-sim-btn" onclick="toggleSimulation()" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded font-medium flex items-center gap-1.5">
+              <i class="fa-solid fa-pause" id="sim-icon"></i> <span id="sim-text">Tạm dừng mô phỏng</span>
+            </button>
+            <button onclick="triggerRedLightViolation()" class="bg-red-700 hover:bg-red-600 text-white px-3 py-1.5 rounded font-medium flex items-center gap-1.5">
+              <i class="fa-solid fa-bolt"></i> Thử nghiệm Vượt đèn đỏ (T01)
+            </button>
+            <button onclick="triggerGreenPass()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-3 py-1.5 rounded font-medium flex items-center gap-1.5">
+              <i class="fa-solid fa-check"></i> Thử nghiệm Qua lúc xanh (T02)
+            </button>
+          </div>
+          <div class="text-slate-400">
+            Hợp đồng: <code class="text-slate-200">FrameRecord v1.0</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thống kê FR06 mẫu; giá trị ban đầu cố định, nút làm mới cộng ngẫu nhiên. -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 shadow flex items-center space-x-3">
+          <div class="p-3 bg-amber-500/10 text-amber-400 rounded-lg text-xl">
+            <i class="fa-solid fa-motorcycle"></i>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400">Xe máy</div>
+            <div class="text-xl font-bold text-white" id="count-motorcycle">142</div>
+            <div class="text-[10px] text-emerald-400">+12% lưu lượng</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 shadow flex items-center space-x-3">
+          <div class="p-3 bg-blue-500/10 text-blue-400 rounded-lg text-xl">
+            <i class="fa-solid fa-car"></i>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400">Ô tô con</div>
+            <div class="text-xl font-bold text-white" id="count-car">38</div>
+            <div class="text-[10px] text-slate-400">Bình thường</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 shadow flex items-center space-x-3">
+          <div class="p-3 bg-indigo-500/10 text-indigo-400 rounded-lg text-xl">
+            <i class="fa-solid fa-bus"></i>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400">Xe buýt</div>
+            <div class="text-xl font-bold text-white" id="count-bus">6</div>
+            <div class="text-[10px] text-slate-400">Đúng làn</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 shadow flex items-center space-x-3">
+          <div class="p-3 bg-rose-500/10 text-rose-400 rounded-lg text-xl">
+            <i class="fa-solid fa-truck"></i>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400">Xe tải</div>
+            <div class="text-xl font-bold text-white" id="count-truck">4</div>
+            <div class="text-[10px] text-slate-400">Giờ hạn chế</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Cột phải: mẫu bố trí hàng đợi duyệt và chi tiết hồ sơ sự kiện. -->
+    <div class="lg:col-span-4 flex flex-col space-y-6">
+
+      <!-- Khung FR15 mẫu; trạng thái duyệt chỉ tồn tại trong trang hiện tại. -->
+      <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden shadow-xl flex flex-col flex-1">
+        <div class="bg-slate-950/80 px-4 py-3 border-b border-slate-700 flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-clipboard-check text-rose-400"></i>
+            <h2 class="text-sm font-bold text-white">HỒ SƠ CHỜ DUYỆT (FR15)</h2>
+          </div>
+          <span class="text-xs bg-rose-500/20 text-rose-400 border border-rose-500/30 px-2 py-0.5 rounded-full font-semibold" id="pending-badge">
+            2 chờ duyệt
+          </span>
+        </div>
+
+        <!-- Chi tiết hồ sơ đang chọn; mọi metadata bên dưới đều là dữ liệu mẫu. -->
+        <div class="p-4 border-b border-slate-700/80 bg-slate-900/60" id="active-dossier-card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-rose-400 bg-rose-950/60 border border-rose-800/40 px-2 py-0.5 rounded" id="dossier-type">
+              VƯỢT ĐÈN ĐỎ (RED LIGHT)
+            </span>
+            <span class="text-[11px] text-slate-400" id="dossier-time">16:05:22 • 13/11/2026</span>
+          </div>
+
+          <!-- Ảnh minh họa bên ngoài, không phải bằng chứng tương ứng với Canvas. -->
+          <div class="relative aspect-video bg-slate-950 rounded-lg overflow-hidden border border-slate-700 mb-3 group">
+            <img id="dossier-img" src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=600&q=80" alt="Bằng chứng vi phạm" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-2.5">
+              <div class="text-xs font-semibold text-white flex items-center justify-between">
+                <span>Biển số: <span class="text-amber-300 font-mono" id="dossier-plate">29-B1 582.49</span></span>
+                <span class="text-[10px] bg-red-600 px-1.5 py-0.5 rounded text-white font-bold">TẠI CROSSING: ĐÈN ĐỎ</span>
+              </div>
+              <div class="text-[10px] text-slate-300">Quỹ đạo: Cắt vạch dừng tại mốc PTS 48.25s</div>
+            </div>
+          </div>
+
+          <!-- Metadata viết sẵn; phần trăm và nhãn E03 không phải kết quả đã đánh giá. -->
+          <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-[11px] space-y-1 mb-3">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Passage ID:</span>
+              <span class="font-mono text-slate-200" id="dossier-passage">PSG_RUN_001_0042</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Độ tin cậy AI:</span>
+              <span class="font-bold text-emerald-400" id="dossier-conf">94.8% (Confirmed E03)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Dedup Key:</span>
+              <span class="font-mono text-slate-400 text-[9px] truncate max-w-[180px]">run-01:cam01:1:psg-42:red:1</span>
+            </div>
+          </div>
+
+          <!-- Nút duyệt mẫu: hiện alert, chưa xác thực và chưa ghi quyết định vào DB. -->
+          <div class="flex space-x-2">
+            <button onclick="reviewDecision('approved')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2 rounded-lg shadow-md transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-check"></i> Phê Duyệt
+            </button>
+            <button onclick="reviewDecision('dismissed')" class="flex-1 bg-slate-700 hover:bg-rose-700 text-white text-xs font-bold py-2 rounded-lg transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-xmark"></i> Bác Bỏ
+            </button>
+          </div>
+        </div>
+
+        <!-- Danh sách hồ sơ viết sẵn, lựa chọn làm thay đổi thẻ chi tiết phía trên. -->
+        <div class="p-4 flex-1 flex flex-col space-y-2.5 overflow-y-auto max-h-[320px]" id="violations-list">
+          <!-- Hồ sơ mẫu thứ nhất: kịch bản vượt đèn đỏ. -->
+          <div onclick="selectDossier(0)" class="bg-slate-950/70 hover:bg-slate-950 p-2.5 rounded-lg border border-slate-800 hover:border-slate-600 cursor-pointer transition flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+              <div class="w-2 h-2 rounded-full bg-rose-500"></div>
+              <div>
+                <div class="text-xs font-bold text-slate-200">Xe máy #101 • Vượt đèn đỏ</div>
+                <div class="text-[10px] text-slate-400">Vạch dừng chính • 16:05:22</div>
+              </div>
+            </div>
+            <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-mono">Chờ duyệt</span>
+          </div>
+
+          <!-- Hồ sơ mẫu thứ hai: kịch bản đi ngược chiều. -->
+          <div onclick="selectDossier(1)" class="bg-slate-950/70 hover:bg-slate-950 p-2.5 rounded-lg border border-slate-800 hover:border-slate-600 cursor-pointer transition flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+              <div class="w-2 h-2 rounded-full bg-amber-500"></div>
+              <div>
+                <div class="text-xs font-bold text-slate-200">Xe ô tô #106 • Đi ngược chiều</div>
+                <div class="text-[10px] text-slate-400">Làn 1 chiều phía Tây • 16:03:10</div>
+              </div>
+            </div>
+            <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-mono">Chờ duyệt</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Chân trang của bản thiết kế; địa chỉ API được ghi để tham khảo, chưa được gọi. -->
+  <footer class="bg-slate-950 border-t border-slate-800 px-6 py-3 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div>
+      Đồ án Tốt nghiệp: <strong>Hệ thống Giám sát & Phân tích Giao thông Thông minh ứng dụng AI</strong> (AI Traffic)
+    </div>
+    <div class="flex items-center space-x-4">
+      <span class="text-emerald-400"><i class="fa-solid fa-circle-check"></i> Đã cài đặt đầy đủ M1 Codebase</span>
+      <span class="text-slate-600">|</span>
+      <span>API: <code>http://localhost:8000</code></span>
+    </div>
+  </footer>
+
+  <!-- Toàn bộ JavaScript bên dưới phục vụ mô phỏng, chưa có API client. -->
+  <script>
+    const canvas = document.getElementById('trafficCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let isRunning = true;
+    let lightState = 'red'; // Trạng thái đèn do mô phỏng tự đặt: red, yellow, green.
+    let lightTimer = 0;
+
+    // Xe giả lập: tọa độ, vận tốc và nhãn được viết sẵn, không phải detections.
+    let vehicles = [
+      { id: 101, class: 'motorcycle', x: 380, y: 120, speed: 2.2, color: '#f59e0b', violating: false, label: 'Xe máy #101' },
+      { id: 102, class: 'car', x: 500, y: 50, speed: 1.8, color: '#3b82f6', violating: false, label: 'Ô tô #102' },
+      { id: 103, class: 'car', x: 520, y: 220, speed: 0, color: '#3b82f6', violating: false, label: 'Ô tô #103 (Dừng)' },
+      { id: 104, class: 'motorcycle', x: 420, y: 240, speed: 0, color: '#f59e0b', violating: false, label: 'Xe máy #104 (Dừng)' },
+      { id: 105, class: 'bus', x: 620, y: 350, speed: 2.0, color: '#6366f1', violating: false, label: 'Xe buýt #105' }
+    ];
+
+    const STOP_LINE_Y = 280; // Vạch ngang dùng trong Canvas, độc lập với YAML camera.
+
+    /** Vẽ đường, đèn và xe mẫu; chuyển động không dùng logic xử lý video Python. */
+    function drawScene() {
+      // Nền khung nhìn Canvas.
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Mặt đường minh họa màu xám.
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(280, 0, 440, canvas.height);
+
+      // Vạch phân làn đứt nét, chỉ có mục đích hiển thị.
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([20, 20]);
+      ctx.beginPath();
+      ctx.moveTo(420, 0);
+      ctx.lineTo(420, canvas.height);
+      ctx.moveTo(580, 0);
+      ctx.lineTo(580, canvas.height);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Vạch dừng hiển thị theo tọa độ Canvas cố định.
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(280, STOP_LINE_Y);
+      ctx.lineTo(720, STOP_LINE_Y);
+      ctx.stroke();
+
+      // Nhãn mô tả vị trí vạch dừng mẫu.
+      ctx.fillStyle = '#ef4444';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('VACH DUNG (STOP LINE - FR03)', 290, STOP_LINE_Y - 12);
+
+      // Vỏ cụm đèn giao thông minh họa.
+      ctx.fillStyle = '#020617';
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.fillRect(750, 40, 50, 110);
+      ctx.strokeRect(750, 40, 50, 110);
+
+      // Vẽ từng bóng đèn dựa trên biến mô phỏng, không phân loại ảnh ROI.
+      // Bóng đỏ và hiệu ứng phát sáng khi được bật.
+      ctx.fillStyle = lightState === 'red' ? '#ef4444' : '#331010';
+      ctx.beginPath();
+      ctx.arc(775, 60, 12, 0, Math.PI * 2);
+      ctx.fill();
+      if (lightState === 'red') {
+        ctx.shadowColor = '#ef4444';
+        ctx.shadowBlur = 15;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      // Bóng vàng; kịch bản hiện tại chủ yếu luân phiên đỏ/xanh.
+      ctx.fillStyle = lightState === 'yellow' ? '#f59e0b' : '#332408';
+      ctx.beginPath();
+      ctx.arc(775, 95, 12, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bóng xanh và hiệu ứng phát sáng khi được bật.
+      ctx.fillStyle = lightState === 'green' ? '#10b981' : '#062d1d';
+      ctx.beginPath();
+      ctx.arc(775, 130, 12, 0, Math.PI * 2);
+      ctx.fill();
+      if (lightState === 'green') {
+        ctx.shadowColor = '#10b981';
+        ctx.shadowBlur = 15;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      // Cập nhật xe giả lập và vẽ bbox giống lớp phủ AI để duyệt thiết kế.
+      vehicles.forEach(v => {
+        if (isRunning) {
+          // Cho xe mẫu dừng trước vạch khi đỏ, trừ xe được nút thử ép vượt vạch.
+          if (lightState === 'red' && !v.violating && v.y + v.speed >= STOP_LINE_Y - 45 && v.y < STOP_LINE_Y) {
+            v.speed = 0; // Dừng chuyển động mô phỏng tại vạch.
+          }
+          v.y += v.speed;
+          if (v.y > canvas.height + 40) {
+            v.y = -60;
+            v.speed = v.class === 'motorcycle' ? 2.2 : 1.8;
+            v.violating = false;
+          }
+        }
+
+        const bw = v.class === 'motorcycle' ? 34 : (v.class === 'bus' ? 65 : 48);
+        const bh = v.class === 'motorcycle' ? 44 : (v.class === 'bus' ? 95 : 68);
+
+        // Thân xe được biểu diễn bằng hình chữ nhật có màu theo loại.
+        ctx.fillStyle = v.color;
+        ctx.fillRect(v.x, v.y, bw, bh);
+
+        // Bbox minh họa, không phải đầu ra detector.
+        ctx.strokeStyle = v.violating ? '#ef4444' : '#10b981';
+        ctx.lineWidth = v.violating ? 3 : 1.5;
+        ctx.strokeRect(v.x - 4, v.y - 4, bw + 8, bh + 8);
+
+        // Nhãn xe mẫu đi cùng bbox.
+        ctx.fillStyle = v.violating ? '#ef4444' : '#10b981';
+        ctx.fillRect(v.x - 4, v.y - 20, bw + 8, 16);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillText(v.label, v.x - 2, v.y - 8);
+
+        // Điểm đáy giữa minh họa quy ước tọa độ; chưa thực hiện homography.
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(v.x + bw / 2, v.y + bh, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    /** Lặp vẽ theo nhịp trình duyệt; tần suất này không phải FPS suy luận AI. */
+    function animate() {
+      drawScene();
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    // Bộ hẹn giờ đổi đèn minh họa; không dùng timestamp nguồn hay classifier.
+    setInterval(() => {
+      if (!isRunning) return;
+      lightTimer++;
+      if (lightTimer % 18 === 0) {
+        lightState = lightState === 'red' ? 'green' : 'red';
+        const statusEl = document.getElementById('traffic-light-status');
+        if (lightState === 'red') {
+          statusEl.textContent = 'ĐỎ (RED)';
+          statusEl.className = 'text-rose-400 font-bold';
+        } else {
+          statusEl.textContent = 'XANH (GREEN)';
+          statusEl.className = 'text-emerald-400 font-bold';
+        }
+      }
+    }, 1000);
+
+    /** Tạm dừng/tiếp tục chuyển động Canvas và đồng bộ nhãn nút điều khiển. */
+    function toggleSimulation() {
+      isRunning = !isRunning;
+      document.getElementById('sim-text').textContent = isRunning ? 'Tạm dừng mô phỏng' : 'Tiếp tục mô phỏng';
+      document.getElementById('sim-icon').className = isRunning ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+    }
+
+    /** Ép kịch bản vượt đỏ để xem banner; không thay thế kiểm thử T01 Python. */
+    function triggerRedLightViolation() {
+      // Đặt đèn đỏ trong mô phỏng.
+      lightState = 'red';
+      document.getElementById('traffic-light-status').textContent = 'ĐỎ (RED)';
+      // Đẩy xe mẫu #101 qua vạch và đổi nhãn trực quan.
+      const v = vehicles[0];
+      v.y = STOP_LINE_Y - 50;
+      v.speed = 4.5;
+      v.violating = true;
+      v.label = 'VI PHẠM VƯỢT ĐỎ!';
+
+      // Hiện banner trong bốn giây; không tạo EventRecord hoặc bằng chứng.
+      const alertEl = document.getElementById('violation-alert');
+      alertEl.style.opacity = '1';
+      alertEl.style.transform = 'translateY(0)';
+      setTimeout(() => {
+        alertEl.style.opacity = '0';
+        alertEl.style.transform = 'translateY(-10px)';
+      }, 4000);
+    }
+
+    /** Cho các xe mẫu đi khi xanh; không thay thế kiểm thử T02 của rule engine. */
+    function triggerGreenPass() {
+      lightState = 'green';
+      document.getElementById('traffic-light-status').textContent = 'XANH (GREEN)';
+      vehicles.forEach(v => {
+        if (v.speed === 0) v.speed = 2.0;
+        v.violating = false;
+        v.label = v.class === 'motorcycle' ? 'Xe máy #' + v.id : 'Ô tô #' + v.id;
+      });
+    }
+
+    // Hồ sơ minh họa: ảnh, biển số và phần trăm không lấy từ model hoặc DB.
+    const dossiers = [
+      {
+        type: 'VƯỢT ĐÈN ĐỎ (RED LIGHT)',
+        time: '16:05:22 • 13/11/2026',
+        plate: '29-B1 582.49',
+        passage: 'PSG_RUN_001_0042',
+        conf: '94.8% (Confirmed E03)',
+        img: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        type: 'ĐI NGƯỢC CHIỀU (WRONG WAY)',
+        time: '16:03:10 • 13/11/2026',
+        plate: '30-A 912.83',
+        passage: 'PSG_RUN_001_0038',
+        conf: '91.2% (Confirmed E03)',
+        img: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    /** Chép hồ sơ mẫu được chọn lên DOM; không tải ảnh/metadata qua API. */
+    function selectDossier(idx) {
+      const d = dossiers[idx];
+      document.getElementById('dossier-type').textContent = d.type;
+      document.getElementById('dossier-time').textContent = d.time;
+      document.getElementById('dossier-plate').textContent = d.plate;
+      document.getElementById('dossier-passage').textContent = d.passage;
+      document.getElementById('dossier-conf').textContent = d.conf;
+      document.getElementById('dossier-img').src = d.img;
+    }
+
+    /** Minh họa phản hồi duyệt bằng alert; không lưu DB hoặc ban hành xử phạt. */
+    function reviewDecision(action) {
+      if (action === 'approved') {
+        alert('Đã PHÊ DUYỆT hồ sơ vi phạm thành công! Ghi nhận vào cơ sở dữ liệu xử phạt.');
+      } else {
+        alert('Đã BÁC BỎ hồ sơ vi phạm. Bỏ qua cảnh báo.');
+      }
+      document.getElementById('pending-badge').textContent = '1 chờ duyệt';
+    }
+
+    /** Tăng số đếm ngẫu nhiên cho bản xem trước, chưa gọi endpoint thống kê. */
+    function refreshData() {
+      document.getElementById('count-motorcycle').textContent = parseInt(document.getElementById('count-motorcycle').textContent) + Math.floor(Math.random() * 5);
+      document.getElementById('count-car').textContent = parseInt(document.getElementById('count-car').textContent) + Math.floor(Math.random() * 2);
+    }
+  </script>
+</body>
+</html>
+

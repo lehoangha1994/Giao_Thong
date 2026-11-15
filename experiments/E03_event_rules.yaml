@@ -1,0 +1,27 @@
+# Kế hoạch đối chứng, chưa chạy và không chứa số đo chất lượng thực tế.
+experiment_id: E03_event_rules
+status: planned
+description: "Đo tác động của xác nhận theo thời gian và chống trùng theo lượt xe."
+
+# Chốt danh sách video theo phiên quay, tránh các frame liền kề lọt qua hai tập.
+dataset_manifest: datasets/manifest.csv
+validation_split: datasets/splits/val.txt
+test_split: datasets/splits/test.txt
+
+# Các biến thể phải dùng cùng đầu ra detection/tracking và cùng nhãn chuẩn.
+variants:
+  - name: crossing_baseline
+    temporal_confirmation: false
+    passage_deduplication: false
+  - name: temporal_confirmation
+    temporal_confirmation: true
+    passage_deduplication: false
+  - name: temporal_and_passage_deduplication
+    temporal_confirmation: true
+    passage_deduplication: true
+
+# Ngưỡng khởi tạo để phát triển; chọn trên val và khóa trước khi chạy test.
+evaluation:
+  tolerance_seconds: 1.0
+  passage_identity: "Đối chiếu dự đoán sang mã đối tượng chuẩn trước khi ghép."
+  output_dir: storage/experiments/E03_event_rules

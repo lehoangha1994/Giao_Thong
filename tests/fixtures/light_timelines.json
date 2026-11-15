@@ -1,0 +1,8 @@
+{
+  "TL_EAST_WEST": [
+    {"start_ts": 0.0, "end_ts": 1.5, "state": "green"},
+    {"start_ts": 1.5, "end_ts": 1.8, "state": "yellow"},
+    {"start_ts": 1.8, "end_ts": 10.0, "state": "red"}
+  ]
+}
+

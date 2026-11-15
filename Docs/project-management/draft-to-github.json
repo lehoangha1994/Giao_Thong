@@ -1,0 +1,26 @@
+{
+  "mode": "LOCAL_DRAFTS",
+  "repository": null,
+  "last_synced_at": null,
+  "mappings": {
+    "AIT-001": {"draft_file": "issue-drafts/AIT-001-contracts-and-time-base.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-002": {"draft_file": "issue-drafts/AIT-002-yolo-detector-adapter.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-003": {"draft_file": "issue-drafts/AIT-003-bytetrack-tracking-adapter.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-004": {"draft_file": "issue-drafts/AIT-004-finite-line-crossing-and-passage-counter.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-005": {"draft_file": "issue-drafts/AIT-005-red-light-violation-engine.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-006": {"draft_file": "issue-drafts/AIT-006-wrong-way-violation-engine.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-007": {"draft_file": "issue-drafts/AIT-007-passage-deduplication.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-008": {"draft_file": "issue-drafts/AIT-008-evidence-builder-and-clip-generation.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-009": {"draft_file": "issue-drafts/AIT-009-backend-api-and-review-workflow.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-010": {"draft_file": "issue-drafts/AIT-010-security-rbac-and-privacy.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-011": {"draft_file": "issue-drafts/AIT-011-helmet-detection-and-association.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-012": {"draft_file": "issue-drafts/AIT-012-plate-detection-and-ocr.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-013": {"draft_file": "issue-drafts/AIT-013-lane-violation-engine.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-014": {"draft_file": "issue-drafts/AIT-014-rtsp-streaming-and-recovery.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-015": {"draft_file": "issue-drafts/AIT-015-homography-and-speed-estimation.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-016": {"draft_file": "issue-drafts/AIT-016-traffic-heatmap-and-analytics.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-017": {"draft_file": "issue-drafts/AIT-017-tensorrt-and-model-regression.md", "github_issue_number": null, "github_url": null, "status": "draft"},
+    "AIT-018": {"draft_file": "issue-drafts/AIT-018-docker-compose-and-webrtc-streaming.md", "github_issue_number": null, "github_url": null, "status": "draft"}
+  }
+}
+

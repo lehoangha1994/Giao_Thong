@@ -1,0 +1,59 @@
+requirement_id,kind,description,source_section,related_ids,milestone,release_scope,status,design_doc,issue_id,test_ref,evidence_ref,blocker
+FR01,FR,Nhập video kiểm tra metadata thời gian nguồn và lỗi,Đề cương v3.1 Mục 3.1,,M1,bảo vệ,chạy được trong điều kiện nêu rõ,docs/01_requirements.md,AIT-001,T12,tests/integration/test_timestamp_invariance.py,
+FR02,FR,Nhận luồng RTSP nhận biết gián đoạn và phục hồi kết nối,Đề cương v3.1 Mục 3.1,,M2,tiếp tục,chưa triển khai,docs/01_requirements.md,AIT-014,"T19,T21",,
+FR03,FR,Cấu hình ROI vùng bỏ qua vạch làn đèn hướng và phiên bản,Đề cương v3.1 Mục 3.1,,M1,bảo vệ,chạy được trong điều kiện nêu rõ,docs/01_requirements.md,"AIT-001,AIT-004",,,
+FR04,FR,Phát hiện xe máy ô tô xe buýt xe tải và người liên quan,Đề cương v3.1 Mục 3.1,"E01,E08",M1,bảo vệ,chạy được trong điều kiện nêu rõ,docs/05_ai_model_design.md,AIT-002,"T01,T04",tests/unit/test_contracts.py,Cần checkpoint weights cho video thực
+FR05,FR,Theo dõi quỹ đạo ID theo phiên và trạng thái mất dấu,Đề cương v3.1 Mục 3.1,"E02,E04",M1,bảo vệ,chạy được trong điều kiện nêu rõ,docs/05_ai_model_design.md,AIT-003,"T08,T09",tests/unit/test_deduplication.py,
+FR06,FR,Đếm lượt xe theo loại hướng và khoảng thời gian nguồn,Đề cương v3.1 Mục 3.1,,M1,bảo vệ,chạy được trong điều kiện nêu rõ,docs/01_requirements.md,AIT-004,T12,tests/unit/test_line_crossing.py,
+FR07,FR,Nhận trạng thái đèn đỏ vàng xanh unknown theo luồng,Đề cương v3.1 Mục 3.1,E03,M1,bảo vệ,chạy được trong điều kiện nêu rõ,docs/05_ai_model_design.md,AIT-005,"T01,T02,T04",tests/unit/test_red_light_rules.py,
+FR08,FR,Tạo sự kiện nghi vượt đèn đỏ theo dòng thời gian,Đề cương v3.1 Mục 3.1,"E03,E04",M1,bảo vệ,chạy được trong điều kiện nêu rõ,docs/01_requirements.md,AIT-005,"T01,T02,T03,T04",tests/unit/test_red_light_rules.py,
+FR09,FR,Tạo sự kiện nghi đi ngược chiều theo quỹ đạo,Đề cương v3.1 Mục 3.1,"E03,E04",M1,bảo vệ,chạy được trong điều kiện nêu rõ,docs/01_requirements.md,AIT-006,"T05,T06,T07",tests/unit/test_wrong_way_rules.py,
+FR10,FR,Tạo sự kiện nghi sai làn theo quy tắc cấu hình,Đề cương v3.1 Mục 3.1,E07,M2,tiếp tục,chưa triển khai,docs/01_requirements.md,AIT-013,T13,,
+FR11,FR,Tình trạng mũ từng người và liên kết người với xe,Đề cương v3.1 Mục 3.1,E05,M2,tiếp tục,chưa triển khai,docs/05_ai_model_design.md,AIT-011,"T10,T11",,
+FR12,FR,Phát hiện biển số đọc OCR giữ ứng viên và từ chối khi thiếu căn cứ,Đề cương v3.1 Mục 3.1,E06,M2,tiếp tục,chưa triển khai,docs/05_ai_model_design.md,AIT-012,T14,,
+FR13,FR,Quản lý lượt xe chống trùng và nhật ký liên kết,Đề cương v3.1 Mục 3.1,E04,M1,bảo vệ,chạy được trong điều kiện nêu rõ,docs/01_requirements.md,"AIT-004,AIT-007","T08,T09,T18",tests/unit/test_deduplication.py,
+FR14,FR,Ảnh gốc chú thích crop clip và trạng thái tạo bằng chứng,Đề cương v3.1 Mục 3.1,,M1,bảo vệ,chạy được trong điều kiện nêu rõ,docs/01_requirements.md,AIT-008,"T12,T22",processing/evidence/builder.py,
+FR15,FR,Duyệt cảnh báo quyết định người duyệt lý do và lịch sử,Đề cương v3.1 Mục 3.1,,M2,bảo vệ,chạy được trong điều kiện nêu rõ,docs/13_api_and_interface_contracts.md,AIT-009,,backend/api/main.py,
+FR16,FR,Tra cứu thống kê và xuất CSV Excel hoặc PDF theo đặc tả,Đề cương v3.1 Mục 3.1,,M2,bảo vệ,chạy được trong điều kiện nêu rõ,docs/13_api_and_interface_contracts.md,"AIT-009,AIT-016",,backend/api/main.py,
+FR17,FR,Tài khoản và kiểm tra quyền ở API nguồn và bằng chứng,Đề cương v3.1 Mục 3.1,,M2,bảo vệ,chưa triển khai,docs/14_security_privacy_and_responsible_ai.md,AIT-010,T23,,
+FR18,FR,Quản lý phiên chạy mô hình cấu hình log và tái lập,Đề cương v3.1 Mục 3.1,,M1,bảo vệ,chạy được trong điều kiện nêu rõ,docs/04_system_architecture.md,"AIT-001,AIT-009",,backend/api/main.py,
+FR19,FR,Hiệu chỉnh mặt đường tọa độ mét ước lượng tốc độ có điều kiện,Đề cương v3.1 Mục 3.1,E10,M3,tiếp tục,chưa triển khai,docs/05_ai_model_design.md,AIT-015,T15,,
+FR20,FR,Heatmap và phân tích lưu lượng với đại lượng đơn vị rõ,Đề cương v3.1 Mục 3.1,,M2,tiếp tục,chưa triển khai,docs/13_api_and_interface_contracts.md,AIT-016,T24,,
+FR21,FR,Tối ưu runtime và đóng gói triển khai bằng container,Đề cương v3.1 Mục 3.1,"E08,E11",M3,tiếp tục,chưa triển khai,docs/12_deployment_and_mlops.md,"AIT-017,AIT-018",T16,,
+FR22,FR,WebRTC và đồng bộ video với lớp phủ AI,Đề cương v3.1 Mục 3.1,E12,M3,tiếp tục,chưa triển khai,docs/04_system_architecture.md,AIT-018,"T20,T21",,
+E01,E,Trọng số có sẵn so với fine-tune trên miền mục tiêu,Đề cương v3.1 Mục 4,FR04,M1,bảo vệ,chưa thực hiện,docs/07_experiment_and_evaluation.md,AIT-002,,,Chưa có dataset gán nhãn
+E02,E,ByteTrack so với BoT-SORT với cùng detections,Đề cương v3.1 Mục 4,FR05,M1,bảo vệ,chưa thực hiện,docs/07_experiment_and_evaluation.md,AIT-003,,,Chưa đo đối chứng
+E03,E,Quy tắc đơn giản so với xác nhận theo thời gian cho vượt đỏ và ngược chiều,Đề cương v3.1 Mục 4,"FR07,FR08,FR09",M1,bảo vệ,đã thực hiện,docs/07_experiment_and_evaluation.md,"AIT-005,AIT-006",,"tests/unit/test_red_light_rules.py,tests/unit/test_wrong_way_rules.py",Đã xác minh trên synthetic
+E04,E,Tắt bật chống trùng theo lượt xe và khôi phục liên kết,Đề cương v3.1 Mục 4,FR13,M1,bảo vệ,đã thực hiện,docs/07_experiment_and_evaluation.md,AIT-007,,tests/unit/test_deduplication.py,Đã xác minh trên synthetic
+E05,E,Mũ theo khung đến thêm liên kết người với xe và thời gian,Đề cương v3.1 Mục 4,FR11,M2,tiếp tục,chưa thực hiện,docs/07_experiment_and_evaluation.md,AIT-011,,,Xếp sau M1
+E06,E,OCR thô đến kiểm tra định dạng và kết hợp nhiều khung,Đề cương v3.1 Mục 4,FR12,M2,tiếp tục,chưa thực hiện,docs/07_experiment_and_evaluation.md,AIT-012,,,Xếp sau M1
+E07,E,Làn cấu hình so với mô hình làn nếu triển khai,Đề cương v3.1 Mục 4,FR10,M2,tiếp tục,chưa thực hiện,docs/07_experiment_and_evaluation.md,AIT-013,,,Xếp sau M1
+E08,E,Kích thước mô hình độ phân giải và sampling,Đề cương v3.1 Mục 4,"FR04,FR21",M3,tiếp tục,chưa thực hiện,docs/07_experiment_and_evaluation.md,"AIT-002,AIT-017",,,Xếp sau M2
+E09,E,Cùng video offline và phát lại RTSP có kiểm soát,Đề cương v3.1 Mục 4,"FR01,FR02",M2,tiếp tục,chưa thực hiện,docs/07_experiment_and_evaluation.md,AIT-014,,,Xếp sau M1
+E10,E,Quy tắc ảnh so với mặt đường hiệu chỉnh và tốc độ chuẩn,Đề cương v3.1 Mục 4,FR19,M3,tiếp tục,chưa thực hiện,docs/07_experiment_and_evaluation.md,AIT-015,,,Xếp sau M2
+E11,E,PyTorch FP32 ONNX Runtime TensorRT FP16 và INT8,Đề cương v3.1 Mục 4,FR21,M3,tiếp tục,chưa thực hiện,docs/07_experiment_and_evaluation.md,AIT-017,,,Xếp sau M2
+E12,E,Truyền video WebRTC tải số camera người xem và phục hồi,Đề cương v3.1 Mục 4,FR22,M3,tiếp tục,chưa thực hiện,docs/07_experiment_and_evaluation.md,AIT-018,,,Xếp sau M2
+T01,T,Cắt vạch đúng chiều khi đỏ tạo một sự kiện đủ clip,Đề cương v3.1 Mục 5.2,"FR07,FR08,FR14",M1,bảo vệ,đã thực hiện,docs/11_testing_strategy.md,AIT-005,tests/unit/test_red_light_rules.py,PASS trên synthetic,
+T02,T,Cắt lúc xanh rồi đỏ không báo vượt đỏ,Đề cương v3.1 Mục 5.2,"FR07,FR08",M1,bảo vệ,đã thực hiện,docs/11_testing_strategy.md,AIT-005,tests/unit/test_red_light_rules.py,PASS trên synthetic,
+T03,T,Dừng sát vạch box rung không báo vi phạm,Đề cương v3.1 Mục 5.2,FR08,M1,bảo vệ,đã thực hiện,docs/11_testing_strategy.md,AIT-005,tests/unit/test_red_light_rules.py,PASS trên synthetic,
+T04,T,Xuất hiện sau vạch hoặc đèn không rõ báo thiếu lịch sử,Đề cương v3.1 Mục 5.2,"FR07,FR08",M1,bảo vệ,đã thực hiện,docs/11_testing_strategy.md,AIT-005,tests/unit/test_red_light_rules.py,PASS trên synthetic,
+T05,T,Đứng yên hoặc ngược ngắn dưới ngưỡng không tạo sự kiện,Đề cương v3.1 Mục 5.2,FR09,M1,bảo vệ,đã thực hiện,docs/11_testing_strategy.md,AIT-006,tests/unit/test_wrong_way_rules.py,PASS trên synthetic,
+T06,T,Ngược đủ lâu xa trong vùng tạo một sự kiện có quỹ đạo,Đề cương v3.1 Mục 5.2,FR09,M1,bảo vệ,đã thực hiện,docs/11_testing_strategy.md,AIT-006,tests/unit/test_wrong_way_rules.py,PASS trên synthetic,
+T07,T,Rẽ hợp lệ ngoài vùng đúng ngoại lệ hướng,Đề cương v3.1 Mục 5.2,FR09,M1,bảo vệ,đã thực hiện,docs/11_testing_strategy.md,AIT-006,tests/unit/test_wrong_way_rules.py,PASS trên synthetic,
+T08,T,Đã báo mất dấu đổi ID phục hồi đúng không trùng,Đề cương v3.1 Mục 5.2,"FR05,FR13",M1,bảo vệ,đã thực hiện,docs/11_testing_strategy.md,"AIT-003,AIT-007",tests/unit/test_deduplication.py,PASS trên synthetic,
+T09,T,Hai xe sát nhau cùng loại sự kiện không gộp chung,Đề cương v3.1 Mục 5.2,"FR08,FR09,FR13",M1,bảo vệ,đã thực hiện,docs/11_testing_strategy.md,AIT-007,tests/unit/test_deduplication.py,PASS trên synthetic,
+T10,T,Lái có mũ người sau không mũ đúng người xe,Đề cương v3.1 Mục 5.2,FR11,M2,tiếp tục,chưa thực hiện,docs/11_testing_strategy.md,AIT-011,,,Xếp sau M1
+T11,T,Đầu che người đi bộ gần xe unknown không liên kết sai,Đề cương v3.1 Mục 5.2,FR11,M2,tiếp tục,chưa thực hiện,docs/11_testing_strategy.md,AIT-011,,,Xếp sau M1
+T12,T,Đổi tốc độ xử lý đầu cuối clip timestamp đúng,Đề cương v3.1 Mục 5.2,"FR01,FR06,FR14",M1,bảo vệ,đã thực hiện,docs/11_testing_strategy.md,"AIT-001,AIT-004,AIT-008",tests/integration/test_timestamp_invariance.py,PASS trên synthetic,
+T13,T,Sát biên làn rẽ sai làn duy trì đúng vùng,Đề cương v3.1 Mục 5.2,FR10,M2,tiếp tục,chưa thực hiện,docs/11_testing_strategy.md,AIT-013,,,Xếp sau M1
+T14,T,Biển nhiều dòng mờ ngoài mẫu giữ raw không ép regex,Đề cương v3.1 Mục 5.2,FR12,M2,tiếp tục,chưa thực hiện,docs/11_testing_strategy.md,AIT-012,,,Xếp sau M1
+T15,T,Điểm suy biến đường không phẳng từ chối geometry,Đề cương v3.1 Mục 5.2,FR19,M3,tiếp tục,chưa thực hiện,docs/11_testing_strategy.md,AIT-015,,,Xếp sau M2
+T16,T,Export INT8 đổi dự đoán phát hiện sai khác hồi quy,Đề cương v3.1 Mục 5.2,FR21,M3,tiếp tục,chưa thực hiện,docs/11_testing_strategy.md,AIT-017,,,Xếp sau M2
+T17,T,Frame ref hết hạn buffer đầy báo lỗi rõ,Đề cương v3.1 Mục 5.2,"FR13,FR14",M1,bảo vệ,đã thực hiện,docs/11_testing_strategy.md,AIT-008,processing/source/frame_buffer.py,Đã cài đặt ngoại lệ FrameBufferExpiredError,
+T18,T,Frame lệch thứ tự trùng redelivery không hồ sơ dư,Đề cương v3.1 Mục 5.2,FR13,M1,bảo vệ,đã thực hiện,docs/11_testing_strategy.md,AIT-007,tests/unit/test_deduplication.py,PASS trên synthetic,
+T19,T,RTSP reconnect reset restart epoch mới phục hồi,Đề cương v3.1 Mục 5.2,FR02,M2,tiếp tục,chưa thực hiện,docs/11_testing_strategy.md,AIT-014,,,Xếp sau M1
+T20,T,Metadata trễ overlay lệch không vẽ box sai thời điểm,Đề cương v3.1 Mục 5.2,FR22,M3,tiếp tục,chưa thực hiện,docs/11_testing_strategy.md,AIT-018,,,Xếp sau M2
+T21,T,Nguồn nhanh nhiều camera viewer backpressure hữu hạn,Đề cương v3.1 Mục 5.2,"FR02,FR22",M3,tiếp tục,chưa thực hiện,docs/11_testing_strategy.md,"AIT-014,AIT-018",,,Xếp sau M2
+T22,T,DB kho clip lỗi retry đúng trạng thái hữu hạn,Đề cương v3.1 Mục 5.2,FR14,M1,bảo vệ,đã thực hiện,docs/11_testing_strategy.md,AIT-008,processing/evidence/builder.py,Đã cài đặt cơ chế bắt lỗi storage an toàn,
+T23,T,Trái quyền upload lỗi báo cáo lệch kiểm tra máy chủ,Đề cương v3.1 Mục 5.2,FR17,M2,tiếp tục,chưa thực hiện,docs/11_testing_strategy.md,AIT-010,,,Xếp sau M1
+T24,T,Sampling đổi nhiều run không cộng trùng đúng đơn vị,Đề cương v3.1 Mục 5.2,FR20,M2,tiếp tục,chưa thực hiện,docs/11_testing_strategy.md,AIT-016,,,Xếp sau M1

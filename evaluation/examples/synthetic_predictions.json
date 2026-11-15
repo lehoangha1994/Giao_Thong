@@ -1,0 +1,18 @@
+[
+  {
+    "event_id": "synthetic-prediction-001",
+    "source_id": "synthetic-clip-001",
+    "camera_id": "synthetic-camera-01",
+    "event_type": "red_light_violation",
+    "passage_id": "synthetic-annotated-vehicle-01",
+    "crossing_timestamp": 10.2
+  },
+  {
+    "event_id": "synthetic-duplicate-002",
+    "source_id": "synthetic-clip-001",
+    "camera_id": "synthetic-camera-01",
+    "event_type": "red_light_violation",
+    "passage_id": "synthetic-annotated-vehicle-01",
+    "crossing_timestamp": 10.5
+  }
+]

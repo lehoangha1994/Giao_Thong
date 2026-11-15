@@ -1,0 +1,30 @@
+# Cấu hình mặc định; môi trường và overrides có thể ghi đè từng trường.
+app:
+  name: "AI Based Intelligent Traffic Monitoring and Analysis System"
+  version: "0.2.0"
+  env: "development"
+  log_level: "INFO"             # DEBUG / INFO / WARNING / ERROR / CRITICAL
+
+pipeline:
+  default_device: "cpu"         # Đổi thành cuda sau khi kiểm tra môi trường GPU
+  model_path: "storage/models/yolov8n.pt" # Cần chuẩn bị checkpoint trước khi chạy AI
+  tracker_type: "iou"           # Tracker đang có; chưa phải ByteTrack tham chiếu
+  sampling_stride: 1            # Xử lý mỗi N frame, giữ timestamp nguồn
+  max_concurrent_runs: 1        # Bản worker đầu tiên xử lý tuần tự từng run
+  frame_buffer_size: 150        # Số frame thô tối đa; dự toán RAM theo độ phân giải
+  detection_conf_threshold: 0.35
+  tracking_lost_buffer: 30       # Số lần cập nhật tracker cho phép mất dấu
+  evidence:
+    clip_pre_seconds: 3.0       # Ngữ cảnh trước sự kiện, tính bằng giây nguồn
+    clip_post_seconds: 4.0      # Bộ dựng phải đợi đủ ngữ cảnh sau sự kiện
+    save_annotated_image: true
+    save_crop_image: true
+
+storage:
+  root_dir: "storage"           # Đường dẫn tương đối tính từ gốc repository
+  # runs_dir/models_dir mặc định là <root_dir>/runs và <root_dir>/models.
+
+api:
+  host: "127.0.0.1"             # Demo cục bộ; công khai mạng cần bước bảo mật riêng
+  port: 8000
+
