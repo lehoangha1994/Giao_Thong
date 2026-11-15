@@ -101,7 +101,7 @@
 Hệ thống được thiết kế theo nguyên lý phân tách trách nhiệm (Separation of Concerns), dữ liệu luân chuyển một chiều giữa các module độc lập thông qua hợp đồng dữ liệu chuẩn hóa:
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#FCF6EC','tertiaryColor':'#F3E3CC'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#082A38','tertiaryColor':'#0E4A63','edgeLabelBackground':'#0E4A63','textColor':'#FFFFFF'}}}%%
 flowchart TD
     subgraph Ingest["1. Video Ingest Layer"]
         A["Nguồn Video: Tệp MP4 / Luồng RTSP"] --> B["Trích xuất Frame & Gán source_timestamp"]
@@ -148,7 +148,7 @@ flowchart TD
 Sơ đồ minh họa tương tác hoàn chỉnh giữa Video Stream, Đường ống AI, Bộ tạo bằng chứng, Cơ sở dữ liệu và Người vận hành:
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#FCF6EC','tertiaryColor':'#F3E3CC'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#082A38','tertiaryColor':'#0E4A63','edgeLabelBackground':'#0E4A63','textColor':'#FFFFFF'}}}%%
 sequenceDiagram
     autonumber
     actor Operator as 👮 Người Vận Hành (Traffic Operator)
@@ -181,7 +181,7 @@ sequenceDiagram
 Quản lý trạng thái độc lập giữa khâu nhận diện, khâu tạo bằng chứng và khâu kiểm duyệt của con người:
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#FCF6EC','tertiaryColor':'#F3E3CC'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#082A38','tertiaryColor':'#0E4A63','edgeLabelBackground':'#0E4A63','textColor':'#FFFFFF'}}}%%
 stateDiagram-v2
     [*] --> Detected: Phát hiện vi phạm tại điểm Crossing
     
@@ -213,7 +213,7 @@ stateDiagram-v2
 Các cấu trúc thực thể dữ liệu chuẩn hóa bất biến trên toàn hệ thống trong `processing/contracts/`:
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#FCF6EC','tertiaryColor':'#F3E3CC'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#082A38','tertiaryColor':'#0E4A63','edgeLabelBackground':'#0E4A63','textColor':'#FFFFFF'}}}%%
 classDiagram
     class FrameRecord {
         +str schema_version
@@ -270,7 +270,7 @@ classDiagram
 ### 3.4 Lộ Trình Triển Khai Ba Cột Mốc (Roadmap)
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#FCF6EC','tertiaryColor':'#F3E3CC'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#082A38','tertiaryColor':'#0E4A63','edgeLabelBackground':'#0E4A63','textColor':'#FFFFFF'}}}%%
 flowchart LR
     subgraph M1["MILESTONE 1 (Tuần 1–8)\nNền Tảng Cốt Lõi & Bằng Chứng"]
         direction TB
