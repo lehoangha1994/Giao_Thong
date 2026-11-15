@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Traffic AI - AI Học Lập Trình Logo">
+  <defs>
+    <linearGradient id="logoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E4A63"/>
+      <stop offset="100%" stop-color="#082A38"/>
+    </linearGradient>
+    <linearGradient id="orangeTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB547"/>
+      <stop offset="50%" stop-color="#F28C1B"/>
+      <stop offset="100%" stop-color="#3BB8C3"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Rounded Badge -->
+  <rect x="10" y="10" width="180" height="180" rx="40" fill="url(#logoBg)" stroke="#3BB8C3" stroke-width="3"/>
+  <rect x="16" y="16" width="168" height="168" rx="34" fill="none" stroke="#F28C1B" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.6"/>
+
+  <!-- Traffic Intersection & AI Neural Lines -->
+  <!-- Vertical Road -->
+  <path d="M 85 30 L 85 170 M 115 30 L 115 170" stroke="#FCF6EC" stroke-width="2" stroke-dasharray="8,6" opacity="0.4"/>
+  <!-- Horizontal Road -->
+  <path d="M 30 85 L 170 85 M 30 115 L 170 115" stroke="#FCF6EC" stroke-width="2" stroke-dasharray="8,6" opacity="0.4"/>
+
+  <!-- Radar / AI Sensor Cone -->
+  <circle cx="100" cy="100" r="55" fill="none" stroke="#3BB8C3" stroke-width="1" opacity="0.3">
+    <animate attributeName="r" values="30;65;30" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.6;0.1;0.6" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Central Camera / AI Core -->
+  <circle cx="100" cy="100" r="26" fill="#0E4A63" stroke="url(#orangeTeal)" stroke-width="3.5" filter="url(#glow)"/>
+  <circle cx="100" cy="100" r="14" fill="#F28C1B">
+    <animate attributeName="fill" values="#F28C1B;#3BB8C3;#FFB547;#F28C1B" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="96" cy="96" r="4" fill="#FCF6EC" opacity="0.9"/>
+
+  <!-- Target Detection Bounding Box -->
+  <rect x="70" y="70" width="60" height="60" fill="none" stroke="#3BB8C3" stroke-width="2">
+    <animate attributeName="stroke" values="#3BB8C3;#FFB547;#3BB8C3" dur="2s" repeatCount="indefinite"/>
+  </rect>
+  <!-- Corner Markers for BBox -->
+  <path d="M 66 78 L 66 66 L 78 66" fill="none" stroke="#FFB547" stroke-width="3"/>
+  <path d="M 134 78 L 134 66 L 122 66" fill="none" stroke="#FFB547" stroke-width="3"/>
+  <path d="M 66 122 L 66 134 L 78 134" fill="none" stroke="#FFB547" stroke-width="3"/>
+  <path d="M 134 122 L 134 134 L 122 134" fill="none" stroke="#FFB547" stroke-width="3"/>
+
+  <!-- AI Nodes -->
+  <circle cx="50" cy="50" r="5" fill="#3BB8C3"/>
+  <circle cx="150" cy="50" r="5" fill="#FFB547"/>
+  <circle cx="50" cy="150" r="5" fill="#FFB547"/>
+  <circle cx="150" cy="150" r="5" fill="#3BB8C3"/>
+
+  <!-- Connecting Lines -->
+  <line x1="50" y1="50" x2="75" y2="75" stroke="#3BB8C3" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <line x1="150" y1="50" x2="125" y2="75" stroke="#FFB547" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <line x1="50" y1="150" x2="75" y2="125" stroke="#FFB547" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <line x1="150" y1="150" x2="125" y2="125" stroke="#3BB8C3" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+  <!-- Top Traffic Light Indicator -->
+  <circle cx="90" cy="42" r="4" fill="#E74C3C"/>
+  <circle cx="100" cy="42" r="4" fill="#F39C12"/>
+  <circle cx="110" cy="42" r="4" fill="#2ECC71"/>
+</svg>

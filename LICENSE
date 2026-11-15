@@ -1,0 +1,70 @@
+ALL RIGHTS RESERVED LICENSE / GIẤY PHÉP BẢN QUYỀN TOÀN PHẦN
+
+BẢN TIẾNG VIỆT
+================================================================================
+Bản quyền (c) 2026 thuộc về Trương Tấn Nghĩa (AI Học Lập Trình).
+Mọi quyền được bảo lưu (All Rights Reserved).
+
+Dự án: Hệ thống Giám sát và Phân tích Giao thông Thông minh ứng dụng AI
+(AI Based Intelligent Traffic Monitoring and Analysis System).
+
+1. QUYỀN SỞ HỮU TRÍ TUỆ
+Toàn bộ mã nguồn, tài liệu thiết kế, sơ đồ kiến trúc, tài nguyên đồ họa (bao gồm
+nhưng không giới hạn ở logo, banner, chữ ký, sơ đồ quy trình), và các sản phẩm
+phái sinh liên quan đến dự án này là tài sản sở hữu trí tuệ độc quyền của tác giả:
+Trương Tấn Nghĩa.
+
+2. CÁC HÀNH VI BỊ NGHIÊM CẤM
+Nếu không có sự đồng ý trước bằng văn bản của tác giả, nghiêm cấm mọi cá nhân,
+tổ chức thực hiện các hành vi sau:
+- Sao chép (copy), nhân bản, phân phối lại toàn bộ hoặc một phần mã nguồn, tài liệu;
+- Sửa đổi, biên dịch ngược (reverse engineer), decompile, tháo rời bất kỳ thành phần nào;
+- Sử dụng dự án vào mục đích thương mại, dịch vụ thu phí hoặc đào tạo có thu phí;
+- Xóa bỏ hoặc làm sai lệch thông tin tác giả, thương hiệu "AI Học Lập Trình", slogan
+  hoặc các thông cáo bản quyền có trong kho lưu trữ;
+- Đưa mã nguồn vào các tập dữ liệu huấn luyện AI thương mại khi chưa có văn bản chấp thuận.
+
+3. ĐIỀU KHOẢN TRUY CẬP
+Việc người dùng có quyền truy cập công khai (public access) hoặc riêng tư (private
+access) vào kho lưu trữ này KHÔNG đồng nghĩa với việc được cấp bất kỳ giấy phép (license)
+sử dụng, chuyển nhượng quyền sở hữu hay quyền phân phối mã nguồn. Quyền truy cập chỉ
+nhằm mục đích tham khảo học thuật cá nhân theo khuôn khổ đồ án tốt nghiệp.
+
+Mọi yêu cầu hợp tác hoặc xin cấp phép sử dụng vui lòng liên hệ:
+- Tác giả: Trương Tấn Nghĩa
+- GitHub: https://github.com/TruongTanNghia
+- Portfolio: https://nghia-dev-profile.vercel.app
+
+
+================================================================================
+ENGLISH VERSION
+================================================================================
+Copyright (c) 2026 Truong Tan Nghia (AI Hoc Lap Trinh).
+All Rights Reserved.
+
+Project: AI Based Intelligent Traffic Monitoring and Analysis System.
+
+1. INTELLECTUAL PROPERTY RIGHTS
+All source code, design documents, architectural diagrams, graphical assets
+(including but not limited to logos, banners, signatures, workflow graphics),
+and derivative works relating to this project are the exclusive intellectual
+property of the author: Truong Tan Nghia.
+
+2. RESTRICTIONS AND PROHIBITED ACTIONS
+Without prior written consent from the author, no individual or entity may:
+- Copy, duplicate, reproduce, or redistribute any part of this repository;
+- Modify, reverse engineer, decompile, or disassemble any component;
+- Use this project, in whole or in part, for commercial purposes or monetization;
+- Remove, alter, or obscure author attribution, "AI Hoc Lap Trinh" branding,
+  slogans, or copyright notices;
+- Ingest this source code into commercial model training datasets without permission.
+
+3. ACCESS NOTICE
+Having access (public or private) to this repository DOES NOT constitute a grant
+of any license, transfer of intellectual property, or permission to use the software
+outside the scope of academic inspection for the author's graduation thesis.
+
+For licensing or partnership inquiries, please contact:
+- Author: Truong Tan Nghia
+- GitHub: https://github.com/TruongTanNghia
+- Portfolio: https://nghia-dev-profile.vercel.app

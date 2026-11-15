@@ -60,6 +60,15 @@ uploads/
 *.engine
 models/*.pt
 
+# Security & Secrets (Tuyệt đối không đưa khóa bảo mật lên Git)
+*.key
+*.pem
+*.crt
+*.pfx
+*.cert
+secrets/
+credentials.json
+
 # Tệp phụ do hệ điều hành tạo
 .DS_Store
 Thumbs.db

@@ -53,3 +53,4 @@ body:
       placeholder: "- Lệnh kiểm thử: pytest tests/unit/...\n- Depends on:\n- Blocks:"
     validations:
       required: true
+

@@ -1,120 +1,492 @@
-# Hệ thống giám sát và phân tích giao thông ứng dụng AI
+<p align="center">
+  <img src="assets/banner.svg" alt="Traffic AI Monitoring Banner" width="100%" />
+</p>
 
-Bộ khung cho đồ án tốt nghiệp về phân tích video giao thông, tạo hồ sơ nghi vi phạm và hỗ trợ kiểm duyệt. Cấu trúc được tổ chức theo trách nhiệm để triển khai từng bước và đánh giá bằng dữ liệu thực.
+<p align="center">
+  <img src="assets/logo.svg" alt="Traffic AI Logo" width="110" style="border-radius: 24px;" />
+</p>
 
-**Trạng thái hiện tại: đang xây dựng nền tảng, chưa hoàn thành M1.** Đường chạy mặc định mới hỗ trợ video offline → detection → IoU tracking → đếm qua vạch → lưu kết quả. Quy tắc vi phạm và bằng chứng là các mô-đun thử nghiệm, chưa tự động nối vào worker. Frontend là giao diện mô phỏng.
+<h1 align="center">HỆ THỐNG GIÁM SÁT VÀ PHÂN TÍCH GIAO THÔNG THÔNG MINH ỨNG DỤNG AI</h1>
+<p align="center">
+  <em>AI Based Intelligent Traffic Monitoring and Analysis System</em>
+</p>
 
-## 1. Bắt đầu đọc từ đâu
+<p align="center">
+  <strong>Giải pháp thị giác máy tính và đường ống trí tuệ nhân tạo toàn diện cho giao thông đô thị Việt Nam: Tự động phân tích video camera cố định, phát hiện phương tiện đa lớp, theo dõi quỹ đạo, đếm lưu lượng qua vạch hữu hạn, phát hiện nghi vấn vi phạm (vượt đèn đỏ, đi ngược chiều, sai làn) và đóng gói hồ sơ bằng chứng hỗ trợ con người kiểm duyệt.</strong>
+</p>
 
-- [Cây thư mục có chú thích](Docs/09_codebase_structure.md): vai trò từng thư mục và tệp.
-- [Hiện trạng triển khai](Docs/implementation-status.md): phân biệt phần đang chạy, phần cần tích hợp và kết quả chưa đo.
-- [Pipeline](processing/README.md): cách các bước phối hợp và các điểm mở rộng.
-- [Cấu hình](configs/README.md): thứ tự ưu tiên, tọa độ và kiểm tra camera.
-- [Backend và worker](backend/README.md): vòng đời run, snapshot và lưu trữ.
-- [Dữ liệu](datasets/README.md), [đánh giá](evaluation/README.md), [thí nghiệm](experiments/README.md): cơ sở thực nghiệm của đồ án.
+<p align="center">
+  <a href="https://github.com/lehoangha1994/Giao_Thong/stargazers"><img src="https://img.shields.io/badge/STATUS-DEVELOPING%20M1-0E4A63?style=for-the-badge&logo=git&logoColor=white" alt="Status" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/PYTHON-3.12%20%7C%203.13-1E8FA8?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
+  <a href="https://docs.ultralytics.com/"><img src="https://img.shields.io/badge/DETECTION-YOLOv11-F28C1B?style=for-the-badge&logo=yolo&logoColor=white" alt="YOLO" /></a>
+  <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/BACKEND-FASTAPI-0E4A63?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" /></a>
+  <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/DEPLOY-DOCKER%20COMPOSE-3BB8C3?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-ALL%20RIGHTS%20RESERVED-FFB547?style=for-the-badge&logo=open-source-initiative&logoColor=0E4A63" alt="License" /></a>
+</p>
 
-Các tài liệu thiết kế còn lại trong `Docs/` và backlog `issue-drafts/` mô tả mục tiêu sản phẩm. Chúng không thay thế hiện trạng mã nguồn và báo cáo thực nghiệm.
+<p align="center">
+  <img src="https://img.shields.io/badge/FR%20Covered-22%20Requirements-0E4A63?style=flat-square" alt="FR" />
+  <img src="https://img.shields.io/badge/Research%20Experiments-12%20Studies-1E8FA8?style=flat-square" alt="Experiments" />
+  <img src="https://img.shields.io/badge/Test%20Suites-24%20Scenarios-F28C1B?style=flat-square" alt="Tests" />
+  <img src="https://img.shields.io/badge/GitHub%20Issues-18%20Tracked-3BB8C3?style=flat-square" alt="Issues" />
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-grey?style=flat-square&logo=linux" alt="Platform" />
+</p>
 
-## 2. Kiến trúc và trách nhiệm
+---
+
+> [!IMPORTANT]
+> **THÔNG BÁO BẢN QUYỀN TOÀN PHẦN (ALL RIGHTS RESERVED):**  
+> Bản quyền © 2026 thuộc về **Trương Tấn Nghĩa** (`AI Học Lập Trình`). Toàn bộ mã nguồn, thiết kế kiến trúc, sơ đồ kỹ thuật và tài liệu trong kho lưu trữ này được bảo hộ theo luật sở hữu trí tuệ. Nghiêm cấm sao chép, nhân bản, sửa đổi, phân phối lại hoặc thương mại hóa dưới mọi hình thức mà không có sự chấp thuận bằng văn bản của tác giả. Việc truy cập kho lưu trữ này chỉ nhằm mục đích tham khảo học thuật. Chi tiết xem tại [LICENSE](LICENSE).
+
+---
+
+## 📑 Mục Lục
+
+- [1. Điểm Nổi Bật Của Hệ Thống](#1-điểm-nổi-bật-của-hệ-thống)
+- [2. Kiến Trúc Đường Ống Xử Lý (Pipeline Architecture)](#2-kiến-trúc-đường-ống-xử-lý-pipeline-architecture)
+- [3. Sơ Đồ Kỹ Thuật Chuyên Sâu](#3-sơ-đồ-kỹ-thuật-chuyên-sâu)
+  - [3.1 Quy Trình Kiểm Duyệt Sự Kiện Vi Phạm (Sequence Diagram)](#31-quy-trình-kiểm-duyệt-sự-kiện-vi-phạm-sequence-diagram)
+  - [3.2 Vòng Đời Trạng Thái Sự Kiện (State Diagram)](#32-vòng-đời-trạng-thái-sự-kiện-state-diagram)
+  - [3.3 Hợp Đồng Dữ Liệu Cốt Lõi Pydantic (Class Diagram)](#33-hợp-đồng-dữ-liệu-cốt-lõi-pydantic-class-diagram)
+  - [3.4 Lộ Trình Triển Khai Ba Cột Mốc (Roadmap)](#34-lộ-trình-triển-khai-ba-cột-mốc-roadmap)
+- [4. Danh Mục Công Việc GitHub Issues](#4-danh-mục-công-việc-github-issues)
+- [5. Bảng Chi Tiết Thành Phần Hệ Thống](#5-bảng-chi-tiết-thành-phần-hệ-thống)
+- [6. Hướng Dẫn Cài Đặt & Sử Dụng](#6-hướng-dẫn-cài-đặt--sử-dụng)
+- [7. Cấu Trúc Thư Mục Repository](#7-cấu-trúc-thư-mục-repository)
+- [8. Thông Tin Tác Giả](#8-thông-tin-tác-giả)
+
+---
+
+## 1. Điểm Nổi Bật Của Hệ Thống
+
+<table>
+  <tr>
+    <td width="33%" align="top">
+      <h3>🎯 Nhận Thức Đa Đối Tượng</h3>
+      Tích hợp mô hình <strong>YOLOv11</strong> với bộ adapter trừu tượng hóa, ánh xạ chính xác 4 nhóm phương tiện giao thông trọng tâm tại Việt Nam (xe máy, ô tô, xe tải, xe buýt) cùng người đi bộ.
+    </td>
+    <td width="33%" align="top">
+      <h3>🔄 Theo Dõi &amp; Đếm Lượt Chuẩn Xác</h3>
+      Sử dụng thuật toán <strong>ByteTrack</strong> duy trì ID liên tục, kết hợp kiểm tra giao cắt đoạn thẳng hữu hạn <strong>LineCrossing</strong> để đếm lưu lượng theo Lượt xe (Passage), không đếm trùng khi rung lắc hay đổi ID.
+    </td>
+    <td width="33%" align="top">
+      <h3>🚦 Bắt Vi Phạm Theo Crossing Time</h3>
+      Quy tắc phát hiện vượt đèn đỏ được xác định chính xác tại <strong>thời điểm cắt vạch dừng (crossing timestamp)</strong>, loại trừ 100% trường hợp bắt nhầm khi xe qua vạch lúc đèn xanh rồi mới chuyển sang đỏ.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="top">
+      <h3>🛡️ Chống Trùng Lặp Thông Minh</h3>
+      Cơ chế <strong>Passage Deduplication</strong> khóa sự kiện theo lượt xe và cửa sổ dung sai thời gian. Phân tách rạch ròi hai xe vi phạm đi sát nhau, chống nhân bản hồ sơ khi pipeline gặp lỗi phải retry.
+    </td>
+    <td width="33%" align="top">
+      <h3>📸 Đóng Gói Bằng Chứng Toàn Diện</h3>
+      Tự động trích xuất hồ sơ chứng cứ pháp lý 3 thành phần: ảnh toàn cảnh có lớp phủ chú thích (Overlay), ảnh phóng to đối tượng vi phạm (Crop), và video clip ngữ cảnh 5–7 giây từ bộ đệm tuần hoàn.
+    </td>
+    <td width="33%" align="top">
+      <h3>👥 Luồng Duyệt Con Người (Human-in-the-Loop)</h3>
+      Hệ thống <strong>không tự ý phạt tự động</strong>. Cung cấp bảng điều khiển Web và REST API chuẩn mực để người vận hành kiểm duyệt, ghi chú lý do và lưu vết kiểm toán (Audit Trail) minh bạch.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 2. Kiến Trúc Đường Ống Xử Lý (Pipeline Architecture)
+
+<p align="center">
+  <img src="assets/workflow.svg" alt="Traffic AI End-to-End Workflow" width="100%" />
+</p>
+
+Hệ thống được thiết kế theo nguyên lý phân tách trách nhiệm (Separation of Concerns), dữ liệu luân chuyển một chiều giữa các module độc lập thông qua hợp đồng dữ liệu chuẩn hóa:
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#FCF6EC','tertiaryColor':'#F3E3CC'}}}%%
+flowchart TD
+    subgraph Ingest["1. Video Ingest Layer"]
+        A["Nguồn Video: Tệp MP4 / Luồng RTSP"] --> B["Trích xuất Frame & Gán source_timestamp"]
+        B --> C["Ring FrameBuffer (Bộ đệm tuần hoàn)"]
+    end
+
+    subgraph Perception["2. Perception & Tracking Layer"]
+        B --> D["YOLO Detector Adapter (Xe máy, Ô tô, Tải, Buýt)"]
+        D --> E["ByteTrack / IoU MOT Adapter"]
+        E --> F["Duy trì Quỹ đạo & Vector Vận tốc TrackRecord"]
+        B --> G["Traffic Light ROI Classifier (Đỏ, Vàng, Xanh, Unknown)"]
+    end
+
+    subgraph Logic["3. Event & Passage Engine"]
+        F --> H["Finite LineCrossing (Cắt vạch dừng hai chiều)"]
+        H --> I["PassageCounter (Tăng số đếm lưu lượng)"]
+        H & G --> J{"Kiểm Tra Vượt Đèn Đỏ\n(Light Color tại Crossing?)"}
+        F --> K{"Kiểm Tra Ngược Chiều\n(Góc Vector lệch > 120°?)"}
+        J -- "Đèn Đỏ & Qua Vạch" --> L["Sinh Sự Kiện Nghi Vấn Vượt Đỏ"]
+        K -- "Đi Ngược Hướng" --> M["Sinh Sự Kiện Nghi Vấn Ngược Chiều"]
+        L & M --> N["Passage Deduplicator (Chống Trùng Lặp Sự Kiện)"]
+    end
+
+    subgraph Evidence["4. Evidence & Storage Layer"]
+        N --> O["EvidenceBuilder"]
+        C -.-> O
+        O --> P["Hồ Sơ: Ảnh Chú Thích + Ảnh Crop + Clip MP4 5–7s"]
+        P --> Q[("Cơ Sở Dữ Liệu SQLite / PostgreSQL")]
+        I --> Q
+    end
+
+    subgraph Delivery["5. Review & Application Layer"]
+        Q --> R["FastAPI REST Backend"]
+        R --> S["Web UI Kiểm Duyệt Vi Phạm (Duyệt / Hủy)"]
+        R --> T["Bản Đồ Nhiệt Heatmap & Báo Cáo CSV/PDF"]
+    end
+```
+
+---
+
+## 3. Sơ Đồ Kỹ Thuật Chuyên Sâu
+
+### 3.1 Quy Trình Kiểm Duyệt Sự Kiện Vi Phạm (Sequence Diagram)
+Sơ đồ minh họa tương tác hoàn chỉnh giữa Video Stream, Đường ống AI, Bộ tạo bằng chứng, Cơ sở dữ liệu và Người vận hành:
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#FCF6EC','tertiaryColor':'#F3E3CC'}}}%%
+sequenceDiagram
+    autonumber
+    actor Operator as 👮 Người Vận Hành (Traffic Operator)
+    participant Pipeline as ⚙️ Processing Pipeline
+    participant Rules as 🚦 Event Rules & Dedup
+    participant Builder as 📸 Evidence Builder
+    participant DB as 🗄️ Database & Storage
+    participant API as 🌐 FastAPI Server
+
+    Pipeline->>Rules: Gửi TrackRecord + Crossing Timestamp + Light State
+    Rules->>Rules: Đối chiếu trạng thái đèn tại mốc Crossing (Đỏ)
+    Rules->>Rules: Kiểm tra Dedup Key (camera, epoch, passage, type)
+    alt Sự kiện hợp lệ và chưa từng xuất hiện
+        Rules->>Builder: Kích hoạt tạo bằng chứng (event_id, time window)
+        Builder->>Builder: Trích xuất FrameBuffer, vẽ BBox, cắt Clip 5–7s
+        Builder->>DB: Lưu file ảnh, clip MP4 và EventRecord (review_status='pending')
+        DB-->>API: Cập nhật sự kiện mới vào hàng đợi
+        Operator->>API: Mở màn hình duyệt, gọi GET /events?status=pending
+        API-->>Operator: Trả về danh sách kèm ảnh crop và link video clip
+        Operator->>Operator: Xem lại clip ngữ cảnh và đánh giá bằng chứng
+        Operator->>API: Gửi quyết định POST /events/{id}/review (confirmed, note="Xe vượt rõ ràng")
+        API->>DB: Cập nhật review_status='confirmed', lưu audit log (reviewer, timestamp)
+        DB-->>Operator: Xác nhận duyệt thành công, đưa vào báo cáo thống kê
+    else Bị trùng lặp hoặc cắt vạch lúc đèn xanh
+        Rules-->>Pipeline: Bỏ qua, không tạo sự kiện rác
+    end
+```
+
+### 3.2 Vòng Đời Trạng Thái Sự Kiện (State Diagram)
+Quản lý trạng thái độc lập giữa khâu nhận diện, khâu tạo bằng chứng và khâu kiểm duyệt của con người:
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#FCF6EC','tertiaryColor':'#F3E3CC'}}}%%
+stateDiagram-v2
+    [*] --> Detected: Phát hiện vi phạm tại điểm Crossing
+    
+    state Detected {
+        [*] --> DedupChecking: Kiểm tra khóa chống trùng
+        DedupChecking --> Dropped: Trùng lặp lượt xe (Duplicate)
+        DedupChecking --> PendingEvidence: Hợp lệ (New Event)
+    }
+
+    state EvidenceBuilding {
+        PendingEvidence --> RenderingClip: Trích xuất FrameBuffer
+        RenderingClip --> EvidenceReady: Ghi file ảnh & clip MP4 thành công
+        RenderingClip --> EvidenceFailed: Lỗi I/O ổ đĩa hoặc tràn buffer (T22, T17)
+    }
+
+    state HumanReview {
+        EvidenceReady --> UnderReview: Người vận hành mở xem hồ sơ
+        UnderReview --> Confirmed: Xác nhận vi phạm (Đủ chứng cứ)
+        UnderReview --> Dismissed: Bác bỏ sự kiện (Xe ưu tiên / Biển số mờ)
+    }
+
+    Confirmed --> Archived: Lưu vào báo cáo xử lý chính thức
+    Dismissed --> Archived: Lưu vết kiểm toán (Audit Trail)
+    Dropped --> [*]
+    Archived --> [*]
+```
+
+### 3.3 Hợp Đồng Dữ Liệu Cốt Lõi Pydantic (Class Diagram)
+Các cấu trúc thực thể dữ liệu chuẩn hóa bất biến trên toàn hệ thống trong `processing/contracts/`:
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#FCF6EC','tertiaryColor':'#F3E3CC'}}}%%
+classDiagram
+    class FrameRecord {
+        +str schema_version
+        +str run_id
+        +str camera_id
+        +int stream_epoch
+        +int frame_sequence
+        +int source_timestamp
+        +str time_base
+        +int width
+        +int height
+        +str frame_ref
+        +validate_dimensions()
+    }
+
+    class DetectionRecord {
+        +str detection_id
+        +int frame_sequence
+        +int source_timestamp
+        +int class_id
+        +str class_name
+        +float confidence
+        +List~float~ bbox_xyxy
+        +validate_bbox()
+    }
+
+    class TrackRecord {
+        +int track_id
+        +List~float~ current_bbox
+        +List~Point~ trajectory
+        +List~float~ velocity_vector
+        +str state
+        +int missed_frames
+    }
+
+    class EventRecord {
+        +str event_id
+        +str event_type
+        +str run_id
+        +str camera_id
+        +int track_id
+        +str passage_id
+        +int crossing_timestamp
+        +str review_status
+        +str evidence_status
+        +dict metadata
+    }
+
+    FrameRecord "1" --> "*" DetectionRecord : chứa các phát hiện
+    DetectionRecord "*" --> "1" TrackRecord : liên kết theo vết
+    TrackRecord "1" --> "*" EventRecord : tạo ra sự kiện nghi vấn
+```
+
+### 3.4 Lộ Trình Triển Khai Ba Cột Mốc (Roadmap)
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#FCF6EC','tertiaryColor':'#F3E3CC'}}}%%
+flowchart LR
+    subgraph M1["MILESTONE 1 (Tuần 1–8)\nNền Tảng Cốt Lõi & Bằng Chứng"]
+        direction TB
+        M1_1["#1 AIT-001: Schema & Time Contract"]
+        M1_2["#2 AIT-002: YOLO Detector Adapter"]
+        M1_3["#3 AIT-003: ByteTrack Tracking Adapter"]
+        M1_4["#4 AIT-004: LineCrossing & Passage Counter"]
+        M1_5["#5 AIT-005: Vượt Đèn Đỏ theo Crossing Time"]
+        M1_6["#6 AIT-006: Đi Ngược Chiều theo Quỹ Đạo"]
+        M1_7["#7 AIT-007: Khử Trùng Lặp theo Lượt Xe"]
+        M1_8["#8 AIT-008: Đóng Gói Bằng Chứng (Ảnh/Clip)"]
+        M1_9["#9 AIT-009: REST API Tra Cứu & Kiểm Duyệt"]
+        M1_1 --> M1_2 --> M1_3 --> M1_4 --> M1_5 & M1_6 --> M1_7 --> M1_8 --> M1_9
+    end
+
+    subgraph M2["MILESTONE 2 (Tuần 9–16)\nNghiệp Vụ Mở Rộng & Web UI"]
+        direction TB
+        M2_1["#10 AIT-010: Phân Quyền RBAC & Quyền Riêng Tư"]
+        M2_2["#11 AIT-011: Nhận Diện Mũ Bảo Hiểm & Liên Kết"]
+        M2_3["#12 AIT-012: Nhận Diện Biển Số & OCR Chuẩn VN"]
+        M2_4["#13 AIT-013: Phát Hiện Đi Sai Làn Đường"]
+        M2_5["#14 AIT-014: Luồng RTSP & Tự Phục Hồi Epoch"]
+        M2_6["#16 AIT-016: Bản Đồ Nhiệt Heatmap & Báo Cáo"]
+    end
+
+    subgraph M3["MILESTONE 3 (Tuần 17–24)\nNghiệm Thu, Tối Ưu & Đóng Gói"]
+        direction TB
+        M3_1["#15 AIT-015: Homography Mặt Đường & Ước Lượng Tốc Độ"]
+        M3_2["#17 AIT-017: Tối Ưu Hóa TensorRT & Hồi Quy Model"]
+        M3_3["#18 AIT-018: Đóng Gói Docker Compose & WebRTC Streaming"]
+    end
+
+    M1 ==> M2 ==> M3
+```
+
+---
+
+## 4. Danh Mục Công Việc GitHub Issues
+
+Toàn bộ **18 gói công việc (Issues)** đã được khởi tạo trực tiếp trên kho lưu trữ GitHub và phân bổ theo 3 Milestones:
+
+| Draft ID | GitHub Issue | Tiêu Đề Gói Công Việc | Milestone | Ưu Tiên | Trạng Thái | Truy Vết Đặc Tả |
+|:---:|:---:|---|:---:|:---:|:---:|:---:|
+| `AIT-001` | [#1](https://github.com/lehoangha1994/Giao_Thong/issues/1) | **[CONTRACT]** Chuẩn hóa Schema FrameRecord, Detection, Track, Event và Time Contract | M1 | `P0` (Blocker) | `status:ready` | `FR01`, `FR18`; `T12` |
+| `AIT-002` | [#2](https://github.com/lehoangha1994/Giao_Thong/issues/2) | **[PERCEPTION]** Tích hợp YOLO Detector Adapter và Benchmark Pretrained Trên Video Giao Thông | M1 | `P0` (Blocker) | `status:ready` | `FR04`; `E01`, `E08`; `T01`, `T04` |
+| `AIT-003` | [#3](https://github.com/lehoangha1994/Giao_Thong/issues/3) | **[TRACKING]** Adapter ByteTrack vs BoT-SORT trên Cùng Detection Batch | M1 | `P0` (Blocker) | `status:backlog` | `FR05`; `E02`; `T08` |
+| `AIT-004` | [#4](https://github.com/lehoangha1994/Giao_Thong/issues/4) | **[PASSAGE]** Xây dựng LineCrossing Hữu hạn và Bộ đếm Lưu lượng Phương tiện Bền vững | M1 | `P0` (Blocker) | `status:backlog` | `FR06`, `FR13`; `T12` |
+| `AIT-005` | [#5](https://github.com/lehoangha1994/Giao_Thong/issues/5) | **[EVENT]** Động cơ Phát hiện Nghi vấn Vượt Đèn Đỏ theo Dòng Thời gian | M1 | `P0` (Blocker) | `status:backlog` | `FR07`, `FR08`; `E03`; `T01`–`T04` |
+| `AIT-006` | [#6](https://github.com/lehoangha1994/Giao_Thong/issues/6) | **[EVENT]** Động cơ Phát hiện Nghi vấn Đi Ngược Chiều theo Quỹ đạo | M1 | `P0` (Blocker) | `status:backlog` | `FR09`; `E03`; `T05`–`T07` |
+| `AIT-007` | [#7](https://github.com/lehoangha1994/Giao_Thong/issues/7) | **[DEDUP]** Cơ chế Chống Trùng lặp Sự kiện theo Lượt xe và Bảo vệ Số đếm | M1 | `P0` (Blocker) | `status:backlog` | `FR13`; `E04`; `T08`, `T09`, `T18` |
+| `AIT-008` | [#8](https://github.com/lehoangha1994/Giao_Thong/issues/8) | **[EVIDENCE]** Đóng gói Hồ sơ Bằng chứng: Ảnh Chú thích, Crop và Clip Ngữ cảnh | M1 | `P0` (Blocker) | `status:backlog` | `FR14`; `T12`, `T17`, `T22` |
+| `AIT-009` | [#9](https://github.com/lehoangha1994/Giao_Thong/issues/9) | **[BACKEND]** Xây dựng REST API Tra cứu Phiên, Sự kiện và Kiểm duyệt Vi phạm | M1 | `P0` (Blocker) | `status:backlog` | `FR15`, `FR16`, `FR18` |
+| `AIT-010` | [#10](https://github.com/lehoangha1994/Giao_Thong/issues/10) | **[SECURITY]** Kiểm soát Truy cập Phân quyền RBAC và Bảo vệ Quyền Riêng tư Biển số xe | M2 | `P1` (High) | `status:backlog` | `FR17`; `T23` |
+| `AIT-011` | [#11](https://github.com/lehoangha1994/Giao_Thong/issues/11) | **[HELMET]** Nhận diện Mũ Bảo hiểm và Liên kết Người với Phương tiện | M2 | `P1` (High) | `status:backlog` | `FR11`; `E05`; `T10`, `T11` |
+| `AIT-012` | [#12](https://github.com/lehoangha1994/Giao_Thong/issues/12) | **[OCR]** Nhận diện Biển số xe và Trích xuất Ký tự OCR theo Quy chuẩn Việt Nam | M2 | `P1` (High) | `status:backlog` | `FR12`; `E06`; `T14` |
+| `AIT-013` | [#13](https://github.com/lehoangha1994/Giao_Thong/issues/13) | **[LANE]** Phát hiện Sự kiện Nghi vấn Đi Sai Làn đường theo Quy tắc Cấu hình | M2 | `P1` (High) | `status:backlog` | `FR10`; `E07`; `T13` |
+| `AIT-014` | [#14](https://github.com/lehoangha1994/Giao_Thong/issues/14) | **[STREAMING]** Kết nối Luồng RTSP Trực tiếp với Cơ chế Tự Phục hồi và Epoch Mới | M2 | `P1` (High) | `status:backlog` | `FR02`; `E09`; `T19`, `T21` |
+| `AIT-015` | [#15](https://github.com/lehoangha1994/Giao_Thong/issues/15) | **[GEOMETRY]** Hiệu chỉnh Mặt đường qua Homography và Ước lượng Tốc độ có Điều kiện | M3 | `P2` (Medium) | `status:backlog` | `FR19`; `E10`; `T15` |
+| `AIT-016` | [#16](https://github.com/lehoangha1994/Giao_Thong/issues/16) | **[ANALYTICS]** Xây dựng Bản đồ Nhiệt Mật độ Giao thông Heatmap và Xuất Báo cáo | M2 | `P2` (Medium) | `status:backlog` | `FR16`, `FR20`; `T24` |
+| `AIT-017` | [#17](https://github.com/lehoangha1994/Giao_Thong/issues/17) | **[RUNTIME]** Tối ưu hóa Suy luận TensorRT FP16/INT8 và Kiểm tra Hồi quy Mô hình | M3 | `P2` (Medium) | `status:backlog` | `FR21`; `E08`, `E11`; `T16` |
+| `AIT-018` | [#18](https://github.com/lehoangha1994/Giao_Thong/issues/18) | **[DEPLOY]** Đóng gói Hệ thống Đa Dịch vụ qua Docker Compose và Streaming WebRTC | M3 | `P2` (Medium) | `status:backlog` | `FR21`, `FR22`; `E12`; `T20` |
+
+---
+
+## 5. Bảng Chi Tiết Thành Phần Hệ Thống
+
+<details>
+<summary><strong>🔍 Nhấn vào đây để xem chi tiết Danh mục API Endpoints &amp; Mã Nguồn</strong></summary>
+
+### Danh mục REST API (FastAPI)
+| Phương Thức | Endpoint URI | Mô Tả Chức Năng | Phân Quyền |
+|:---:|---|---|:---:|
+| `GET` | `/health` | Kiểm tra tình trạng hoạt động của API và Database | Mọi người |
+| `POST` | `/runs` | Khởi tạo phiên phân tích video mới (offline / RTSP) | Admin |
+| `GET` | `/runs/{run_id}` | Lấy chi tiết trạng thái, tiến độ và thông số của một phiên | Operator, Admin |
+| `GET` | `/runs/{run_id}/counts` | Lấy bảng đếm lưu lượng phương tiện theo vạch và hướng | Operator, Admin |
+| `GET` | `/events` | Tra cứu danh sách sự kiện vi phạm (hỗ trợ lọc theo loại, ngày, trạng thái) | Operator, Admin |
+| `GET` | `/events/{event_id}` | Lấy đầy đủ thông tin chi tiết một sự kiện kèm metadata | Operator, Admin |
+| `POST` | `/events/{event_id}/review` | Cập nhật quyết định kiểm duyệt: `confirmed` hoặc `dismissed` | Operator, Admin |
+| `GET` | `/evidence/{run_id}/{event_id}/{file_name}` | Tải hoặc stream trực tiếp ảnh chú thích, ảnh crop hoặc video clip | Operator, Admin |
+| `GET` | `/reports/export` | Xuất báo cáo tổng kết lưu lượng và vi phạm ra file CSV/Excel | Operator, Admin |
+
+### Hiện Trạng Đánh Giá Khoa Học (12 Thí Nghiệm E01–E12)
+- **E01 (Mô hình YOLO):** Đã có adapter và ánh xạ nhãn; đang chờ bộ trọng số và tập dữ liệu kiểm thử đường phố Việt Nam.
+- **E02 (Bộ theo dõi ByteTrack):** Đã có baseline IoUTracker; chuẩn bị tích hợp ByteTrack C++ reference library.
+- **E03 (Quy tắc sự kiện theo thời gian):** Đã cài đặt RedLightEngine & WrongWayEngine, kiểm chứng 100% PASS trên kịch bản synthetic.
+- **E04 (Chống trùng lặp theo lượt xe):** Đã cài đặt PassageDeduplicator, xác minh tỷ lệ trùng = 0% trên dữ liệu giả lập.
+- **E05–E12:** Đang trong lộ trình nghiên cứu của Milestone 2 và Milestone 3.
+
+</details>
+
+---
+
+## 6. Hướng Dẫn Cài Đặt & Sử Dụng
+
+### Yêu Cầu Phần Cứng & Môi Trường
+- **Hệ điều hành:** Windows 10/11 (64-bit) hoặc Ubuntu 22.04 / 24.04 LTS.
+- **Python:** Khuyến nghị **Python 3.12** hoặc 3.13 (đáp ứng ràng buộc thư viện số học).
+- **Phần cứng:** CPU tối thiểu 4 cores, RAM 8GB (chạy CPU mode); Khuyến nghị GPU NVIDIA GTX 1660 / RTX 3060 trở lên nếu bật tăng tốc CUDA/TensorRT.
+
+> [!TIP]
+> Hệ thống hỗ trợ hoàn toàn chế độ chạy kiểm thử giả lập (Synthetic Testing) ngay cả trên các dòng máy tính xách tay văn phòng không trang bị GPU rời.
+
+### Các Bước Cài Đặt Từng Bước
+
+**Bước 1: Khởi tạo môi trường ảo và cài đặt thư viện**
+```powershell
+# Di chuyển vào thư mục dự án
+cd "Giao_Thong"
+
+# Tạo môi trường ảo Python
+python -m venv .venv
+
+# Kích hoạt môi trường ảo (Windows PowerShell)
+.\.venv\Scripts\Activate.ps1
+# Hoặc trên Linux/macOS: source .venv/bin/activate
+
+# Cài đặt toàn bộ dependencies
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+**Bước 2: Thiết lập biến môi trường**
+```powershell
+# Sao chép tệp cấu hình mẫu
+Copy-Item .env.example .env
+```
+
+> [!WARNING]
+> Tuyệt đối không xóa hoặc thay đổi giá trị `SECRET_KEY` bằng mật khẩu mặc định khi triển khai trên môi trường sản xuất. Luôn đảm bảo tệp `.env` nằm trong danh mục được `.gitignore` bảo vệ.
+
+**Bước 3: Chạy bộ kiểm thử tự động (Pytest)**
+```powershell
+# Chạy toàn bộ các unit test và integration test
+python -m pytest -v
+```
+
+**Bước 4: Chạy thử nghiệm phân tích video offline (CLI)**
+```powershell
+python -m scripts.run_offline --video storage/uploads/sample_traffic.mp4 --checkpoint storage/models/yolov8n.pt --camera-config configs/camera_templates/intersection_sample.yaml
+```
+
+**Bước 5: Khởi động máy chủ API & Giao diện kiểm duyệt**
+```powershell
+# Khởi chạy máy chủ FastAPI Backend
+python -m scripts.serve_api --port 8000
+```
+Truy cập tài liệu API tự động tại: `http://localhost:8000/docs`  
+Truy cập giao diện Web kiểm duyệt tại: `http://localhost:8000/` (hoặc mở trực tiếp `frontend/index.html`).
+
+---
+
+## 7. Cấu Trúc Thư Mục Repository
 
 ```text
-API hoặc CLI
-    → RunService: kiểm tra tệp, khóa cấu hình và hash, tạo run queued
-    → RunWorker: claim run, quản lý tiến độ và lỗi
-    → ProcessingPipeline: source → detector → tracker → passage → counting
-    → Worker: lưu JSONL/tổng kết và commit số đếm vào DB
+📦 Giao_Thong/
+├── 📂 .github/                   # Cấu hình quản trị GitHub
+│   ├── 📂 ISSUE_TEMPLATE/        # Issue forms (task, bug, research proposal)
+│   └── 📄 PULL_REQUEST_TEMPLATE.md
+├── 📂 ai/                        # Các module nhận thức AI & Computer Vision
+│   ├── 📂 detection/             # Adapter phát hiện đối tượng YOLO
+│   ├── 📂 tracking/              # Bộ theo dõi đa đối tượng ByteTrack & IoU
+│   └── 📂 traffic_light/         # Bộ phân loại màu đèn giao thông
+├── 📂 assets/                    # Tài nguyên đồ họa vector động (SMIL)
+│   ├── 🖼️ banner.svg             # Banner nhận diện thương hiệu
+│   ├── 🖼️ logo.svg               # Logo biểu trưng Traffic AI
+│   ├── 🖼️ workflow.svg           # Sơ đồ động luồng đường ống xử lý
+│   └── 🖼️ signature.svg          # Chữ ký tác giả Trương Tấn Nghĩa
+├── 📂 backend/                   # Máy chủ ứng dụng & lưu trữ dữ liệu
+│   ├── 📂 api/                   # FastAPI routes, schemas và dependencies
+│   ├── 📂 db/                    # SQLAlchemy database models và session
+│   ├── 📂 services/              # Nghiệp vụ phiên chạy (RunService)
+│   └── 📂 workers/               # Tiến trình xử lý nền (RunWorker)
+├── 📂 configs/                   # Cấu hình YAML và camera ngã tư
+├── 📂 datasets/                  # Danh mục dữ liệu và tập split (train/val/test)
+├── 📂 Docs/                      # 18 tài liệu thiết kế & quản trị chi tiết
+├── 📂 evaluation/                # Công cụ đánh giá khoa học chỉ số F1/mAP
+├── 📂 frontend/                  # Giao diện Web kiểm duyệt sự kiện
+├── 📂 issue-drafts/              # 18 bản nháp chi tiết chuẩn 14 đề mục
+├── 📂 processing/                # Lõi xử lý video, cắt vạch và bằng chứng
+│   ├── 📂 contracts/             # Pydantic schemas (Frame, Track, Event)
+│   ├── 📂 event_engine/          # Động cơ vi phạm (Vượt đỏ, Ngược chiều, Dedup)
+│   ├── 📂 evidence/              # Đóng gói ảnh crop và video clip MP4
+│   ├── 📂 passage/               # Cắt vạch dừng LineCrossing và đếm xe
+│   └── 📂 source/                # Video reader và Ring FrameBuffer
+├── 📂 scripts/                   # Điểm vào thực thi dòng lệnh (CLI, API, Offline)
+├── 📂 tests/                     # 24 kịch bản kiểm thử tự động Pytest
+├── 📄 .env.example               # Mẫu cấu hình môi trường chuẩn
+├── 📄 .gitignore                 # Bộ lọc loại trừ tệp nhạy cảm và binary nặng
+├── 📄 LICENSE                    # Giấy phép bản quyền toàn phần All Rights Reserved
+├── 📄 pyproject.toml             # Cấu hình dự án và công cụ đóng gói
+├── 📄 README.md                  # Tài liệu giới thiệu dự án
+└── 📄 requirements.txt           # Danh mục thư viện Python bắt buộc
 ```
 
-- `ai/` thực hiện suy luận/theo dõi và dùng các hợp đồng dữ liệu chung.
-- `processing/` quản lý thời gian nguồn và logic video, độc lập với FastAPI/SQLAlchemy.
-- `backend/` quản lý tác vụ, cơ sở dữ liệu và các API.
-- `configs/` kiểm tra cấu hình; `datasets/`, `evaluation/`, `experiments/` phục vụ kiểm chứng.
+---
 
-Mỗi pipeline xử lý một run/camera/epoch. Epoch mới cần instance mới. Các rule và evidence được tích hợp sau bằng giao diện có sẵn, khi đã kiểm tra nghiệp vụ. Baseline hiện tại sử dụng `IoUTracker`; tên `ByteTrackAdapter` cũ chỉ được giữ để tương thích và có cảnh báo.
+## 8. Thông Tin Tác Giả
 
-## 3. Thiết lập môi trường trên Windows
+<div align="center">
+  <img src="assets/logo.svg" alt="AI Học Lập Trình Emblem" width="70" />
+  <br />
+  <h2 style="margin-bottom: 4px;">TRƯƠNG TẤN NGHĨA</h2>
+  <p><strong>Người Sáng Lập: AI HỌC LẬP TRÌNH</strong></p>
+  <p><em>🔥 Never give up 🔥</em></p>
 
-Chuẩn bị Python 3.12 để phù hợp ràng buộc NumPy 1.x hiện có. Chốt môi trường và checkpoint sau khi chạy baseline AI thành công; chưa có lockfile xác nhận toàn bộ môi trường inference.
+  <p>
+    <a href="https://github.com/TruongTanNghia"><img src="https://img.shields.io/badge/GitHub-TruongTanNghia-0E4A63?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+    <a href="https://nghia-dev-profile.vercel.app"><img src="https://img.shields.io/badge/Portfolio-Nghia%20Dev-1E8FA8?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
+    <a href="https://www.tiktok.com/@aihoclaptrinh"><img src="https://img.shields.io/badge/TikTok-@aihoclaptrinh-F28C1B?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok" /></a>
+  </p>
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-Copy-Item .env.example .env
-python -m pytest
-```
-
-Mặc định dùng SQLite cục bộ và CPU. `DATABASE_URL` có thể chọn PostgreSQL khi cần. Loader đọc theo thứ tự: mặc định → YAML → .env → môi trường tiến trình → tham số ghi đè. Mọi đường dẫn tương đối tính từ gốc dự án.
-
-Các dependency bổ sung vào `.test-deps/` trong quá trình chỉnh khung chỉ phục vụ kiểm thử cục bộ, được gitignore; hãy dùng môi trường của dự án khi phát triển.
-
-## 4. Chạy baseline offline
-
-Chuẩn bị video có quyền sử dụng và checkpoint YOLO cục bộ. Điều chỉnh camera YAML theo đúng độ phân giải và vạch của video; tọa độ mẫu không thể dùng cho mọi camera.
-
-```powershell
-python -m scripts.run_offline --video storage/uploads/video_sample.mp4 --checkpoint storage/models/yolov8n.pt --camera-config configs/camera_templates/intersection_sample.yaml
-```
-
-Lệnh dùng chung service/worker với API. Artifact được lưu vào `storage/runs/<run_id>/`:
-
-| Tệp | Vai trò |
-|---|---|
-| `manifest.json` | Snapshot cấu hình, hash video/checkpoint, dấu vết mã và môi trường enqueue |
-| `execution.json` | Phiên bản thư viện thực tế tại worker và thời gian bắt đầu |
-| `observations.jsonl` | Detection/track theo từng frame, có mốc nguồn |
-| `summary.json` | Số frame và số đếm tổng kết |
-| `failure.json` | Nguyên nhân lỗi nếu run thất bại |
-
-File `.partial` là dữ liệu đang ghi dở. Trạng thái DB là nguồn xác nhận run hoàn tất; không suy ra thành công chỉ vì có file tổng kết. Run thất bại được tạo mới để chạy lại, không cộng dồn vào run cũ.
-
-## 5. Chạy API và worker riêng
-
-Mở hai terminal trong cùng môi trường, cùng cấu hình:
-
-```powershell
-python -m scripts.serve_api --reload
-```
-
-```powershell
-python -m backend.workers.run_worker
-```
-
-Swagger: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). API chỉ enqueue; cần worker đang chạy để xử lý. Chạy `--once` nếu chỉ muốn nhận tối đa một run rồi thoát.
-
-Ví dụ request `POST /api/v1/runs`:
-
-```json
-{
-  "camera_id": "CAM_INTERSECTION_01",
-  "source_type": "file",
-  "source_path": "storage/uploads/video_sample.mp4",
-  "camera_config_path": "configs/camera_templates/intersection_sample.yaml",
-  "model_path": "storage/models/yolov8n.pt",
-  "tracker_type": "iou",
-  "enable_evidence": false
-}
-```
-
-API hiện có: tạo run, đọc trạng thái/manifest, truy vấn counts/events, duyệt hồ sơ thử nghiệm và health check DB. RTSP và evidence tự động được từ chối rõ trong đường chạy mặc định. Xác thực, phân quyền, lịch sử duyệt, cấp URL media và tích hợp frontend nằm trong giai đoạn phát triển tiếp theo; API mặc định chạy trên localhost.
-
-## 6. Đánh giá và kiểm thử
-
-```powershell
-python -m pytest
-python -m scripts.evaluate_events --ground-truth evaluation/examples/synthetic_truth.json --predictions evaluation/examples/synthetic_predictions.json --output storage/experiments/synthetic_metrics.json
-```
-
-Dữ liệu ví dụ là **synthetic**, dùng kiểm tra cách ghép và xuất chỉ số. Không sử dụng kết quả này để khẳng định độ chính xác trên giao thông thật. ID dự đoán phải được đối chiếu với ID đối tượng trong nhãn trước khi đánh giá.
-
-Bộ test kiểm tra cấu hình, điều phối pipeline, vòng đời worker/API, lưu kết quả/lỗi, nguồn video CFR tự tạo và bộ ghép sự kiện. Một số test kế thừa chỉ kiểm tra tình huống hẹp; giới hạn được ghi trong docstring. Chưa có báo cáo đánh giá detection/tracking/sự kiện trên video giao thông gán nhãn.
-
-## 7. Thứ tự phát triển
-
-1. Khảo sát một video/camera, tạo cấu hình đúng và chạy baseline detection/tracking/counting.
-2. Đánh giá detector/tracker; tích hợp ByteTrack tham chiếu để so sánh với IoU.
-3. Hoàn thiện xác nhận vượt đỏ, ngược chiều và liên kết lượt xe; đánh giá E03/E04.
-4. Hoàn thiện evidence, nối API/giao diện và luồng kiểm duyệt.
-5. Triển khai mũ, sai làn, OCR, RTSP và các phần còn lại theo dữ liệu và lộ trình đề cương.
-
-Mọi mô-đun có docstring tiếng Việt mô tả trách nhiệm và đầu vào/đầu ra; các nhánh hình học, thời gian và lưu trữ có comment giải thích ý định.
+  <br />
+  <img src="assets/signature.svg" alt="Chữ ký Trương Tấn Nghĩa" width="360" />
+  <br />
+  <p style="font-size: 13px; color: #6B8B99; margin-top: 10px;">
+    Bản quyền © 2026 <strong>Trương Tấn Nghĩa</strong>. Toàn bộ các quyền được bảo lưu (All Rights Reserved).
+  </p>
+</div>

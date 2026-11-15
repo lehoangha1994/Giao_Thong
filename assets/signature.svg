@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" width="560" height="170" role="img" aria-label="Chữ ký tác giả Trương Tấn Nghĩa - AI Học Lập Trình">
+  <defs>
+    <!-- Signature Gradient -->
+    <linearGradient id="sigGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0E4A63"/>
+      <stop offset="45%" stop-color="#1E8FA8"/>
+      <stop offset="80%" stop-color="#3BB8C3"/>
+      <stop offset="100%" stop-color="#F28C1B"/>
+    </linearGradient>
+
+    <!-- Background Subtle Glow -->
+    <radialGradient id="sigGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FCF6EC" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#FCF6EC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    .sig-name {
+      font-family: 'Segoe Script', 'Brush Script MT', 'Snell Roundhand', 'Apple Chancery', 'Lucida Handwriting', cursive;
+      font-size: 46px;
+      font-weight: 700;
+      fill: url(#sigGrad);
+      stroke: #0E4A63;
+      stroke-width: 0.8;
+    }
+    .sig-sub {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      fill: #0E4A63;
+      text-anchor: middle;
+    }
+    .sig-slogan {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      fill: #F28C1B;
+      text-anchor: middle;
+    }
+  </style>
+
+  <!-- Background subtle warm card -->
+  <rect x="10" y="8" width="540" height="154" rx="16" fill="#FCF6EC" stroke="#3BB8C3" stroke-width="1.5" stroke-opacity="0.4"/>
+  <rect x="10" y="8" width="540" height="154" rx="16" fill="url(#sigGlow)"/>
+
+  <!-- Decorative Quote Mark -->
+  <text x="35" y="55" font-family="'Georgia', serif" font-size="48px" fill="#FFB547" opacity="0.3">“</text>
+
+  <!-- Animated Handwriting Name -->
+  <g transform="translate(65, 80)">
+    <text x="0" y="0" class="sig-name">
+      Trương Tấn Nghĩa
+      <animate attributeName="opacity" values="0;1" dur="1.2s" fill="freeze"/>
+    </text>
+  </g>
+
+  <!-- Dynamic Flourish Swash Line Underneath -->
+  <path d="M 60 102 C 140 108, 260 114, 380 96 C 420 90, 480 88, 500 100" fill="none" stroke="url(#sigGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="500">
+    <animate attributeName="stroke-dashoffset" values="500;0" dur="1.8s" fill="freeze"/>
+  </path>
+  <path d="M 380 98 C 420 105, 470 108, 490 105" fill="none" stroke="#F28C1B" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="150">
+    <animate attributeName="stroke-dashoffset" values="150;0" dur="2s" fill="freeze"/>
+  </path>
+
+  <!-- Subtitle & Slogan with Fade-in -->
+  <g transform="translate(280, 138)">
+    <text x="0" y="0" class="sig-sub">
+      <tspan>TÁC GIẢ &amp; KỸ SƯ HỆ THỐNG · </tspan>
+      <tspan class="sig-slogan">🔥 NEVER GIVE UP 🔥</tspan>
+      <animate attributeName="opacity" values="0;0;1" dur="2.4s" fill="freeze"/>
+    </text>
+  </g>
+
+  <!-- Corner Flourish Accents -->
+  <circle cx="28" cy="26" r="3" fill="#F28C1B" opacity="0.6"/>
+  <circle cx="532" cy="144" r="3" fill="#3BB8C3" opacity="0.6"/>
+</svg>

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="End-to-End Processing Workflow of Traffic AI System">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="wfBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCF6EC"/>
+      <stop offset="100%" stop-color="#F5E8D4"/>
+    </linearGradient>
+
+    <!-- Node Gradient -->
+    <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E4A63"/>
+      <stop offset="100%" stop-color="#082836"/>
+    </linearGradient>
+
+    <linearGradient id="activeNodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F28C1B"/>
+      <stop offset="100%" stop-color="#D36B00"/>
+    </linearGradient>
+
+    <!-- Shadow -->
+    <filter id="nodeShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0E4A63" flood-opacity="0.18"/>
+    </filter>
+
+    <!-- Glow Filter -->
+    <filter id="glowPulse" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <style>
+    .wf-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+    .wf-desc { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 400; fill: #D8ECF2; text-anchor: middle; }
+    .wf-step { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 800; fill: #F28C1B; letter-spacing: 1px; text-anchor: middle; }
+    .wf-header { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 800; fill: #0E4A63; letter-spacing: 2px; }
+  </style>
+
+  <!-- Background Canvas -->
+  <rect x="0" y="0" width="1200" height="260" rx="16" fill="url(#wfBg)"/>
+  <rect x="1.5" y="1.5" width="1197" height="257" rx="14.5" fill="none" stroke="#0E4A63" stroke-width="2" opacity="0.3"/>
+
+  <!-- Top Pipeline Header -->
+  <g transform="translate(40, 28)">
+    <circle cx="6" cy="6" r="5" fill="#F28C1B"/>
+    <text x="22" y="10" class="wf-header">KIẾN TRÚC ĐƯỜNG ỐNG XỬ LÝ DỮ LIỆU ĐẦU CUỐI (END-TO-END PIPELINE)</text>
+    <text x="1120" y="10" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="11px" font-weight="600" fill="#6B8B99">
+      © Trương Tấn Nghĩa · AI Học Lập Trình
+    </text>
+  </g>
+
+  <!-- Connecting Pipeline Rail -->
+  <path id="pipelineTrack" d="M 120 135 L 300 135 L 480 135 L 660 135 L 840 135 L 1020 135" fill="none" stroke="#0E4A63" stroke-width="4" opacity="0.25"/>
+  <path d="M 120 135 L 1020 135" fill="none" stroke="#3BB8C3" stroke-width="2" stroke-dasharray="8,6">
+    <animate attributeName="stroke-dashoffset" values="0;-56" dur="2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Animated Data Packet Moving Along Track -->
+  <circle r="7" fill="#F28C1B" filter="url(#glowPulse)">
+    <animateMotion path="M 120 135 L 1020 135" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4" fill="#FFFFFF">
+    <animateMotion path="M 120 135 L 1020 135" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- STAGE 1: Video Ingest -->
+  <g transform="translate(40, 65)">
+    <rect x="0" y="0" width="160" height="135" rx="14" fill="url(#nodeGrad)" filter="url(#nodeShadow)"/>
+    <rect x="0" y="0" width="160" height="135" rx="14" fill="none" stroke="#3BB8C3" stroke-width="1.5"/>
+    <circle cx="80" cy="22" r="14" fill="#3BB8C3" opacity="0.25"/>
+    <text x="80" y="26" class="wf-step">STAGE 01</text>
+    <text x="80" y="60" class="wf-title">Video Ingest</text>
+    <text x="80" y="80" class="wf-desc">Video MP4 / RTSP</text>
+    <text x="80" y="98" class="wf-desc">source_timestamp PTS</text>
+    <text x="80" y="116" class="wf-desc">FrameBuffer tuần hoàn</text>
+  </g>
+
+  <!-- STAGE 2: Perception -->
+  <g transform="translate(220, 65)">
+    <rect x="0" y="0" width="160" height="135" rx="14" fill="url(#nodeGrad)" filter="url(#nodeShadow)"/>
+    <rect x="0" y="0" width="160" height="135" rx="14" fill="none" stroke="#3BB8C3" stroke-width="1.5"/>
+    <circle cx="80" cy="22" r="14" fill="#3BB8C3" opacity="0.25"/>
+    <text x="80" y="26" class="wf-step">STAGE 02</text>
+    <text x="80" y="60" class="wf-title">Perception</text>
+    <text x="80" y="80" class="wf-desc">YOLO Detector Adapter</text>
+    <text x="80" y="98" class="wf-desc">Phát hiện 4 loại xe &amp; người</text>
+    <text x="80" y="116" class="wf-desc">Phân loại đèn giao thông</text>
+  </g>
+
+  <!-- STAGE 3: Tracking & Passage -->
+  <g transform="translate(400, 65)">
+    <rect x="0" y="0" width="160" height="135" rx="14" fill="url(#nodeGrad)" filter="url(#nodeShadow)"/>
+    <rect x="0" y="0" width="160" height="135" rx="14" fill="none" stroke="#3BB8C3" stroke-width="1.5"/>
+    <circle cx="80" cy="22" r="14" fill="#3BB8C3" opacity="0.25"/>
+    <text x="80" y="26" class="wf-step">STAGE 03</text>
+    <text x="80" y="60" class="wf-title">Tracking &amp; Passage</text>
+    <text x="80" y="80" class="wf-desc">ByteTrack / IoU MOT</text>
+    <text x="80" y="98" class="wf-desc">Cắt vạch LineCrossing</text>
+    <text x="80" y="116" class="wf-desc">Bộ đếm PassageCounter</text>
+  </g>
+
+  <!-- STAGE 4: Event Rules & Dedup -->
+  <g transform="translate(580, 65)">
+    <rect x="0" y="0" width="160" height="135" rx="14" fill="url(#activeNodeGrad)" filter="url(#nodeShadow)">
+      <animate attributeName="opacity" values="0.95;1;0.95" dur="1.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="0" y="0" width="160" height="135" rx="14" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="80" cy="22" r="14" fill="#FFFFFF" opacity="0.3"/>
+    <text x="80" y="26" class="wf-step" fill="#FFFFFF">STAGE 04</text>
+    <text x="80" y="60" class="wf-title">Event Engine</text>
+    <text x="80" y="80" class="wf-desc" fill="#FFFFFF">Vượt đỏ theo crossing</text>
+    <text x="80" y="98" class="wf-desc" fill="#FFFFFF">Đi ngược chiều quỹ đạo</text>
+    <text x="80" y="116" class="wf-desc" fill="#FFFFFF">Chống trùng theo lượt xe</text>
+  </g>
+
+  <!-- STAGE 5: Evidence Builder -->
+  <g transform="translate(760, 65)">
+    <rect x="0" y="0" width="160" height="135" rx="14" fill="url(#nodeGrad)" filter="url(#nodeShadow)"/>
+    <rect x="0" y="0" width="160" height="135" rx="14" fill="none" stroke="#3BB8C3" stroke-width="1.5"/>
+    <circle cx="80" cy="22" r="14" fill="#3BB8C3" opacity="0.25"/>
+    <text x="80" y="26" class="wf-step">STAGE 05</text>
+    <text x="80" y="60" class="wf-title">Evidence Builder</text>
+    <text x="80" y="80" class="wf-desc">Ảnh chú thích Full HD</text>
+    <text x="80" y="98" class="wf-desc">Ảnh crop phương tiện</text>
+    <text x="80" y="116" class="wf-desc">Video clip MP4 5–7s</text>
+  </g>
+
+  <!-- STAGE 6: Review & API -->
+  <g transform="translate(940, 65)">
+    <rect x="0" y="0" width="160" height="135" rx="14" fill="url(#nodeGrad)" filter="url(#nodeShadow)"/>
+    <rect x="0" y="0" width="160" height="135" rx="14" fill="none" stroke="#F28C1B" stroke-width="2"/>
+    <circle cx="80" cy="22" r="14" fill="#F28C1B" opacity="0.25"/>
+    <text x="80" y="26" class="wf-step">STAGE 06</text>
+    <text x="80" y="60" class="wf-title">Review &amp; API</text>
+    <text x="80" y="80" class="wf-desc">FastAPI + PostgreSQL</text>
+    <text x="80" y="98" class="wf-desc">Duyệt Confirmed/Dismissed</text>
+    <text x="80" y="116" class="wf-desc">Báo cáo &amp; Web UI</text>
+  </g>
+
+  <!-- Bottom Data Format Indicators -->
+  <g transform="translate(50, 230)">
+    <text x="0" y="0" font-family="'Segoe UI', sans-serif" font-size="10px" font-weight="600" fill="#0E4A63">
+      HỢP ĐỒNG DỮ LIỆU CHUẨN: FrameRecord ➔ DetectionRecord ➔ TrackRecord ➔ EventRecord ➔ ReviewAuditLog
+    </text>
+  </g>
+</svg>

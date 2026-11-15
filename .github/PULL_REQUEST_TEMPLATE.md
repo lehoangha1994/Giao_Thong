@@ -19,3 +19,4 @@
 - [ ] Đã bổ sung / cập nhật kiểm thử tự động tương ứng
 - [ ] Đã cập nhật tài liệu liên quan trong thư mục `Docs/` nếu có thay đổi kiến trúc hoặc hợp đồng
 - [ ] Không chứa thông tin bí mật (API keys, secrets, video nhạy cảm)
+
