@@ -29,6 +29,7 @@ wheels/
 
 # Cache kiểm thử, báo cáo coverage và dependency kiểm thử tạm
 .pytest_cache/
+.pytest_tmp/
 .coverage
 htmlcov/
 .mypy_cache/
