@@ -192,7 +192,7 @@
   <!-- 4. BOTTOM BAR: Author Watermark & Slogan -->
   <line x1="40" y1="335" x2="1160" y2="335" stroke="#0E4A63" stroke-width="1" opacity="0.15"/>
   <text x="60" y="358" class="font-sans watermark">
-    © Trương Tấn Nghĩa · AI Học Lập Trình · Đồ Án Tốt Nghiệp Kỹ Sư Công Nghệ Thông Tin
+    © LÊ HOÀNG HÀ · Đồ Án Tốt Nghiệp Kỹ Sư Công Nghệ Thông Tin
   </text>
   <text x="1140" y="358" text-anchor="end" class="font-sans watermark" fill="#F28C1B" font-weight="700">
     🔥 NEVER GIVE UP 🔥

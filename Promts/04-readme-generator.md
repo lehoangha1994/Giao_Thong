@@ -8,12 +8,10 @@ Nhiệm vụ: đọc hiểu dự án trong thư mục hiện tại, thiết kế
 
 ## 2. THÔNG TIN TÁC GIẢ (GIỮ NGUYÊN CHO MỌI DỰ ÁN)
 
-- Họ tên: Trương Tấn Nghĩa
-- Thương hiệu: AI Học Lập Trình
-- Slogan: 🔥 Never give up 🔥
-- GitHub: https://github.com/TruongTanNghia
-- Portfolio: https://nghia-dev-profile.vercel.app
-- TikTok: https://www.tiktok.com/@aihoclaptrinh
+- Họ tên: Lê Hoàng Hà
+- GitHub: https://github.com/lehoangha1994
+- Portfolio: https://github.com/lehoangha1994
+- TikTok: https://www.tiktok.com
 - Bảng màu thương hiệu:
   - Navy `#0E4A63` (chữ chính, viền)
   - Teal `#3BB8C3` / `#1E8FA8` (điểm nhấn phụ)
@@ -47,9 +45,9 @@ Tạo các file SVG thủ công, có animation:
    - Nền gradient kem, họa tiết chấm mờ.
    - Bên trái: dòng nhãn nhỏ, tên dự án cỡ lớn (hai màu navy và cam), tagline ngắn, đường gạch chân tự chạy dài ra, 3–4 chip công nghệ.
    - Bên phải: hình minh họa động gắn với chủ đề dự án (mạng nơ-ron, pipeline, dashboard, robot…), dùng hiệu ứng xoay, nhấp nhô, dòng dữ liệu chạy (`stroke-dashoffset`) và vòng tỏa sáng.
-   - Góc dưới có watermark `© Trương Tấn Nghĩa · AI Học Lập Trình`.
+   - Góc dưới có watermark `© LÊ HOÀNG HÀ`.
 2. `assets/workflow.svg` (khoảng 1200×260): sơ đồ các bước hoặc luồng chính của dự án, có chấm sáng chạy dọc đường (`animateMotion`) và nhãn giai đoạn.
-3. `assets/signature.svg` (khoảng 560×170): chữ ký "Trương Tấn Nghĩa" bằng font viết tay. Nét chữ tự vẽ ra (`stroke-dasharray`), sau đó đổ màu gradient navy → teal → cam, có nét gạch chân uốn lượn, dòng phụ "AI HỌC LẬP TRÌNH · NEVER GIVE UP" hiện dần.
+3. `assets/signature.svg` (khoảng 560×170): chữ ký "Lê Hoàng Hà" bằng font viết tay. Nét chữ tự vẽ ra (`stroke-dasharray`), sau đó đổ màu gradient, có nét gạch chân uốn lượn, dòng phụ "TÁC GIẢ & KỸ SƯ HỆ THỐNG · LÊ HOÀNG HÀ" hiện dần.
 
 Quy tắc kỹ thuật bắt buộc cho SVG:
 - Chỉ dùng SMIL (`<animate>`, `<animateTransform>`, `<animateMotion>`). Không dùng JavaScript vì GitHub chặn script.
@@ -103,7 +101,7 @@ git config core.quotepath false      # hiển thị đúng tên file tiếng Vi�
 git add -A
 git status --short                   # rà lại, không commit file nhạy cảm
 git commit -m "✨ Khởi tạo dự án [TÊN] với README"
-gh repo create [REPO_NAME] --[private|public] --source=. --remote=origin --push --description "[MÔ TẢ] · © Trương Tấn Nghĩa (AI Học Lập Trình)"
+gh repo create [REPO_NAME] --[private|public] --source=. --remote=origin --push --description "[MÔ TẢ] · © LÊ HOÀNG HÀ"
 gh repo edit [REPO_NAME] --add-topic [topic1],[topic2],[topic3]
 gh repo view [REPO_NAME] --json visibility,url
 ```

@@ -36,7 +36,7 @@
 
 > [!IMPORTANT]
 > **THÔNG BÁO BẢN QUYỀN TOÀN PHẦN (ALL RIGHTS RESERVED):**  
-> Bản quyền © 2026 thuộc về **Trương Tấn Nghĩa** (`AI Học Lập Trình`). Toàn bộ mã nguồn, thiết kế kiến trúc, sơ đồ kỹ thuật và tài liệu trong kho lưu trữ này được bảo hộ theo luật sở hữu trí tuệ. Nghiêm cấm sao chép, nhân bản, sửa đổi, phân phối lại hoặc thương mại hóa dưới mọi hình thức mà không có sự chấp thuận bằng văn bản của tác giả. Việc truy cập kho lưu trữ này chỉ nhằm mục đích tham khảo học thuật. Chi tiết xem tại [LICENSE](LICENSE).
+> Bản quyền © 2026 thuộc về **LÊ HOÀNG HÀ**. Toàn bộ mã nguồn, thiết kế kiến trúc, sơ đồ kỹ thuật và tài liệu trong kho lưu trữ này là tài sản độc quyền của tác giả và được bảo hộ theo luật sở hữu trí tuệ. Nghiêm cấm sao chép, nhân bản, sửa đổi, phân phối lại hoặc thương mại hóa dưới mọi hình thức mà không có sự chấp thuận bằng văn bản của tác giả. Việc truy cập kho lưu trữ này chỉ nhằm mục đích tham khảo học thuật. Chi tiết xem tại [LICENSE](LICENSE).
 
 ---
 
@@ -438,7 +438,7 @@ Truy cập giao diện Web kiểm duyệt tại: `http://localhost:8000/` (hoặ
 │   ├── 🖼️ banner.svg             # Banner nhận diện thương hiệu
 │   ├── 🖼️ logo.svg               # Logo biểu trưng Traffic AI
 │   ├── 🖼️ workflow.svg           # Sơ đồ động luồng đường ống xử lý
-│   └── 🖼️ signature.svg          # Chữ ký tác giả Trương Tấn Nghĩa
+│   └── 🖼️ signature.svg          # Thẻ chữ ký số tác giả Lê Hoàng Hà
 ├── 📂 backend/                   # Máy chủ ứng dụng & lưu trữ dữ liệu
 │   ├── 📂 api/                   # FastAPI routes, schemas và dependencies
 │   ├── 📂 db/                    # SQLAlchemy database models và session
@@ -471,22 +471,21 @@ Truy cập giao diện Web kiểm duyệt tại: `http://localhost:8000/` (hoặ
 ## 8. Thông Tin Tác Giả
 
 <div align="center">
-  <img src="assets/logo.svg" alt="AI Học Lập Trình Emblem" width="70" />
+  <img src="assets/logo.svg" alt="Traffic AI Emblem" width="75" />
   <br />
-  <h2 style="margin-bottom: 4px;">TRƯƠNG TẤN NGHĨA</h2>
-  <p><strong>Người Sáng Lập: AI HỌC LẬP TRÌNH</strong></p>
-  <p><em>🔥 Never give up 🔥</em></p>
+  <h2 style="margin-bottom: 4px; letter-spacing: 1.5px;">LÊ HOÀNG HÀ</h2>
+  <p><strong>Tác Giả &amp; Kỹ Sư Trưởng Phát Triển Hệ Thống</strong></p>
 
   <p>
-    <a href="https://github.com/TruongTanNghia"><img src="https://img.shields.io/badge/GitHub-TruongTanNghia-0E4A63?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-    <a href="https://nghia-dev-profile.vercel.app"><img src="https://img.shields.io/badge/Portfolio-Nghia%20Dev-1E8FA8?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-    <a href="https://www.tiktok.com/@aihoclaptrinh"><img src="https://img.shields.io/badge/TikTok-@aihoclaptrinh-F28C1B?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok" /></a>
+    <a href="https://github.com/lehoangha1994"><img src="https://img.shields.io/badge/GitHub-lehoangha1994-0E4A63?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+    <a href="https://github.com/lehoangha1994"><img src="https://img.shields.io/badge/Portfolio-L%C3%AA%20Ho%C3%A0ng%20H%C3%A0-1E8FA8?style=for-the-badge&logo=aboutdotme&logoColor=white" alt="Portfolio" /></a>
+    <a href="https://www.tiktok.com"><img src="https://img.shields.io/badge/TikTok-L%C3%AA%20Ho%C3%A0ng%20H%C3%A0-F28C1B?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok" /></a>
   </p>
 
   <br />
-  <img src="assets/signature.svg" alt="Chữ ký Trương Tấn Nghĩa" width="360" />
+  <img src="assets/signature.svg" alt="Chữ ký tác giả Lê Hoàng Hà" width="440" />
   <br />
-  <p style="font-size: 13px; color: #6B8B99; margin-top: 10px;">
-    Bản quyền © 2026 <strong>Trương Tấn Nghĩa</strong>. Toàn bộ các quyền được bảo lưu (All Rights Reserved).
+  <p style="font-size: 13px; color: #6B8B99; margin-top: 12px;">
+    Bản quyền © 2026 <strong>LÊ HOÀNG HÀ</strong>. Toàn bộ các quyền được bảo lưu (All Rights Reserved).
   </p>
 </div>
