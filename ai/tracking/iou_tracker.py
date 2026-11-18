@@ -1,4 +1,11 @@
-"""Theo dõi baseline bằng IoU hai giai đoạn; chưa phải thuật toán ByteTrack tham chiếu."""
+"""Theo dõi baseline bằng IoU hai giai đoạn; chưa phải thuật toán ByteTrack tham chiếu.
+
+Detector thường đổi nhãn qua lại giữa các lớp xe gần nhau (car/truck/bus) trên
+cùng một xe. Nếu bắt buộc trùng lớp khi ghép, mỗi lần đổi nhãn sinh track ID mới,
+passage mới và có thể đếm trùng. Vì vậy các lớp xe được ghép chung một nhóm và
+nhãn của track lấy theo bỏ phiếu đa số; người đi bộ vẫn tách riêng khỏi xe.
+"""
+from collections import Counter
 from typing import List, Dict, Tuple
 from ai.tracking.base import BaseTracker
 from processing.contracts.detection_record import DetectionRecord
@@ -25,6 +32,17 @@ def calculate_iou(box1: Tuple[float, float, float, float], box2: Tuple[float, fl
     return inter_area / union_area
 
 
+# Các lớp được phép ghép lẫn nhau; lớp ngoài nhóm chỉ ghép với chính nó.
+VEHICLE_CLASS_NAMES = frozenset({"motorcycle", "car", "bus", "truck"})
+
+
+def classes_compatible(track_class: str, det_class: str) -> bool:
+    """Cùng lớp, hoặc cùng thuộc nhóm phương tiện có thể bị detector nhầm nhãn."""
+    if track_class == det_class:
+        return True
+    return track_class in VEHICLE_CLASS_NAMES and det_class in VEHICLE_CLASS_NAMES
+
+
 class InternalTrack:
     """Trạng thái một xe, giữ lịch sử hữu hạn để giới hạn RAM."""
 
@@ -34,6 +52,8 @@ class InternalTrack:
         self.track_id = track_id
         self.class_id = det.class_id
         self.class_name = det.class_name
+        # Phiếu theo (class_name, class_id); dùng độ tin cậy làm trọng số.
+        self.class_votes: Counter = Counter({(det.class_name, det.class_id): det.confidence})
         self.current_bbox = det.bbox_xyxy
         self.confidence = det.confidence
         self.frames_lost = 0
@@ -55,6 +75,7 @@ class InternalTrack:
 
     def update(self, det: DetectionRecord, frame_seq: int, source_ts: float):
         """Cập nhật quan sát và bỏ các điểm cũ ngoài cửa sổ lịch sử."""
+        self._vote_class(det)
         self.current_bbox = det.bbox_xyxy
         self.confidence = det.confidence
         self.frames_lost = 0
@@ -75,6 +96,15 @@ class InternalTrack:
 
         self.trajectory = self.trajectory[-self.history_size:]
 
+    def _vote_class(self, det: DetectionRecord) -> None:
+        """Cộng phiếu và chỉ đổi nhãn khi lớp khác vượt hẳn lớp hiện tại."""
+        self.class_votes[(det.class_name, det.class_id)] += det.confidence
+        current_key = (self.class_name, self.class_id)
+        best_key, best_score = self.class_votes.most_common(1)[0]
+        # Hòa phiếu giữ nhãn cũ để class_name của track không nhấp nháy.
+        if best_key != current_key and best_score > self.class_votes[current_key]:
+            self.class_name, self.class_id = best_key
+
     def mark_missed(self, max_lost_frames: int):
         """Đánh dấu mất quan sát theo ngưỡng được cấu hình cho tracker."""
         self.frames_lost += 1
@@ -89,14 +119,33 @@ class IoUTracker(BaseTracker):
     Baseline ghép tham lam theo IoU, có hai ngưỡng độ tin cậy.
     Không có Kalman/linear assignment; dùng tên IoU để đối chứng trung thực.
     """
-    def __init__(self, iou_threshold: float = 0.45, max_lost_frames: int = 30, history_size: int = 250):
-        """Cấu hình độ chồng lấn, tuổi mất dấu và số điểm lịch sử tối đa."""
-        if not 0.0 < iou_threshold <= 1.0:
-            raise ValueError("iou_threshold phải trong khoảng (0, 1].")
+    def __init__(
+        self,
+        iou_threshold: float = 0.45,
+        max_lost_frames: int = 30,
+        history_size: int = 250,
+        *,
+        high_conf_threshold: float = 0.5,
+        low_conf_threshold: float = 0.2,
+        low_iou_threshold: float = 0.3,
+    ):
+        """Cấu hình độ chồng lấn, tuổi mất dấu, lịch sử và hai ngưỡng độ tin cậy.
+
+        Detection >= high_conf_threshold được ghép trước và được tạo track mới;
+        detection trong [low_conf_threshold, high_conf_threshold) chỉ dùng để nối
+        track đang có với ngưỡng IoU low_iou_threshold.
+        """
+        if not 0.0 < iou_threshold <= 1.0 or not 0.0 < low_iou_threshold <= 1.0:
+            raise ValueError("iou_threshold và low_iou_threshold phải trong khoảng (0, 1].")
+        if not 0.0 <= low_conf_threshold <= high_conf_threshold <= 1.0:
+            raise ValueError("Cần 0 <= low_conf_threshold <= high_conf_threshold <= 1.")
         if max_lost_frames < 0 or history_size < 2:
             raise ValueError("max_lost_frames >= 0 và history_size >= 2.")
         self.history_size = history_size
         self.iou_threshold = iou_threshold
+        self.high_conf_threshold = high_conf_threshold
+        self.low_conf_threshold = low_conf_threshold
+        self.low_iou_threshold = low_iou_threshold
         self.max_lost_frames = max_lost_frames
         self.next_track_id = 1
         self.tracks: Dict[int, InternalTrack] = {}
@@ -114,8 +163,11 @@ class IoUTracker(BaseTracker):
     ) -> List[TrackRecord]:
         """Ghép detections hiện tại và trả trạng thái active/lost của mỗi track."""
         # Hai nhóm độ tin cậy phục vụ baseline, không thay thế ByteTrack chuẩn.
-        high_dets = [d for d in detections if d.confidence >= 0.5]
-        low_dets = [d for d in detections if 0.2 <= d.confidence < 0.5]
+        high_dets = [d for d in detections if d.confidence >= self.high_conf_threshold]
+        low_dets = [
+            d for d in detections
+            if self.low_conf_threshold <= d.confidence < self.high_conf_threshold
+        ]
 
         unmatched_tracks = list(self.tracks.keys())
         unmatched_high_dets = list(range(len(high_dets)))
@@ -128,7 +180,7 @@ class IoUTracker(BaseTracker):
             best_det_idx = -1
             for d_idx in unmatched_high_dets:
                 d = high_dets[d_idx]
-                if d.class_id != t.class_id:
+                if not classes_compatible(t.class_name, d.class_name):
                     continue
                 iou = calculate_iou(t.current_bbox, d.bbox_xyxy)
                 if iou > best_iou:
@@ -153,14 +205,14 @@ class IoUTracker(BaseTracker):
             best_det_idx = -1
             for d_idx in unmatched_low_dets:
                 d = low_dets[d_idx]
-                if d.class_id != t.class_id:
+                if not classes_compatible(t.class_name, d.class_name):
                     continue
                 iou = calculate_iou(t.current_bbox, d.bbox_xyxy)
                 if iou > best_iou:
                     best_iou = iou
                     best_det_idx = d_idx
 
-            if best_iou >= 0.3 and best_det_idx != -1:
+            if best_iou >= self.low_iou_threshold and best_det_idx != -1:
                 matched_low_pairs.append((t_id, best_det_idx))
                 unmatched_tracks.remove(t_id)
                 unmatched_low_dets.remove(best_det_idx)

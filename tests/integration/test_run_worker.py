@@ -93,7 +93,13 @@ def test_worker_completes_and_persists_count_and_artifacts(run_setup):
         assert "database_url" not in snapshot["config_snapshot"]
         assert snapshot["checkpoint_sha256"]
     output = settings.storage.runs_dir / run_id
-    assert len((output / "observations.jsonl").read_text(encoding="utf-8").splitlines()) == 3
+    lines = (output / "observations.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 3
+    # Quỹ đạo không được ghi lặp ở mỗi frame, chỉ giữ điểm hiện tại của track.
+    last = json.loads(lines[-1])
+    assert last["tracks"], "fixture phải có track để kiểm tra"
+    assert all("trajectory" not in track for track in last["tracks"])
+    assert all("representative_point" in track for track in last["tracks"])
     assert json.loads((output / "summary.json").read_text(encoding="utf-8"))["frames_processed"] == 3
 
 

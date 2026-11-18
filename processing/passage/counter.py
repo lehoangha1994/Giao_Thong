@@ -1,7 +1,9 @@
 """
 Bộ đếm lưu lượng trong RAM theo lượt xe, vạch và hướng (FR06, FR13).
-Khóa tổng hợp chống đếm lại khi cùng passage đã được gán đúng; caller phải xử lý
-đổi track ID. Khôi phục trạng thái sau restart cần tầng lưu trữ riêng.
+Mỗi passage chỉ được đếm một lần trên mỗi vạch, theo hướng của lần cắt đầu tiên:
+xe dừng/rung ngay trên vạch làm điểm đại diện cắt qua lại sẽ không sinh thêm
+lượt ở hướng ngược. Caller phải xử lý đổi track ID; khôi phục sau restart cần
+tầng lưu trữ riêng.
 """
 from typing import Dict, Set, Tuple, Any
 from collections import defaultdict
@@ -16,8 +18,9 @@ class PassageCounter:
         self.camera_id = camera_id
         self.stream_epoch = stream_epoch
         
-        # Khóa trong RAM: cùng passage/vạch/hướng/occurrence chỉ được cộng một lần.
-        self._recorded_keys: Set[Tuple[str, str, int, str, str, str, int]] = set()
+        # Khóa trong RAM: cùng passage/vạch/occurrence chỉ được cộng một lần.
+        # Hướng không nằm trong khóa để rung quanh vạch không đếm thêm chiều ngược.
+        self._recorded_keys: Set[Tuple[str, str, int, str, str, int]] = set()
         
         # Thống kê phân loại theo vạch và nhóm phương tiện: Dict[line_id, Dict[direction, Dict[class_name, int]]]
         self.counts: Dict[str, Dict[str, Dict[str, int]]] = defaultdict(
@@ -33,7 +36,8 @@ class PassageCounter:
         occurrence: int = 1
     ) -> bool:
         """
-        Ghi nhận một lượt cắt vạch. Trả về True nếu là lượt cắt mới hợp lệ, False nếu đã tồn tại (trùng lặp/retry).
+        Ghi nhận một lượt cắt vạch. Trả về True nếu là lượt cắt mới hợp lệ; False nếu
+        passage đã được đếm trên vạch này (retry, rung quanh vạch, hoặc cắt ngược lại).
         """
         dedup_key = (
             self.run_id,
@@ -41,7 +45,6 @@ class PassageCounter:
             self.stream_epoch,
             passage_id,
             line_id,
-            direction,
             occurrence
         )
 

@@ -24,6 +24,9 @@ from processing.contracts.run_record import FrameAnalysis, RunMetadata
 
 logger = logging.getLogger(__name__)
 
+# Trường bị loại khi ghi observations.jsonl để kích thước tăng tuyến tính theo frame.
+OBSERVATION_EXCLUDE = {"tracks": {"__all__": {"trajectory"}}}
+
 
 def build_pipeline(metadata: RunMetadata):
     """Dựng pipeline từ snapshot đã khóa; thư viện AI nặng chỉ nạp tại đây."""
@@ -135,7 +138,10 @@ class RunWorker:
                     record = analysis.frame
                     if (record.width, record.height) != (camera.resolution.width, camera.resolution.height):
                         raise ValueError("Độ phân giải video khác cấu hình camera; cần hiệu chỉnh lại tọa độ.")
-                    observations.write(analysis.model_dump_json() + "\n")
+                    # Bỏ trajectory: mỗi track mang tới history_size điểm, ghi lặp
+                    # ở mọi frame làm file tăng theo frames x tracks x history.
+                    # Quỹ đạo vẫn dựng lại được từ representative_point theo frame.
+                    observations.write(analysis.model_dump_json(exclude=OBSERVATION_EXCLUDE) + "\n")
                     pending_events.extend(analysis.events)
 
                 result = pipeline.run(on_frame=save_frame, on_progress=update_progress)

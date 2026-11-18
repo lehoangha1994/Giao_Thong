@@ -1,8 +1,9 @@
 # Thị giác máy tính: mảng ảnh, codec video và suy luận mô hình
-numpy>=1.24.0,<2.0.0
-opencv-python>=4.8.0
-torch>=2.0.0
-torchvision>=0.15.0
+# numpy 2.x bắt buộc cho Python 3.13; opencv/torch bên dưới đã hỗ trợ numpy 2.
+numpy>=1.26.0,<3.0.0
+opencv-python>=4.10.0
+torch>=2.3.0
+torchvision>=0.18.0
 ultralytics>=8.1.0
 
 # Máy chủ: HTTP API, validation request và cấu hình môi trường

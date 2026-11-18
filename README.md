@@ -18,16 +18,15 @@
 <p align="center">
   <a href="https://github.com/lehoangha1994/Giao_Thong/stargazers"><img src="https://img.shields.io/badge/STATUS-DEVELOPING%20M1-0E4A63?style=for-the-badge&logo=git&logoColor=white" alt="Status" /></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/PYTHON-3.12%20%7C%203.13-1E8FA8?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
-  <a href="https://docs.ultralytics.com/"><img src="https://img.shields.io/badge/DETECTION-YOLOv11-F28C1B?style=for-the-badge&logo=yolo&logoColor=white" alt="YOLO" /></a>
+  <a href="https://docs.ultralytics.com/"><img src="https://img.shields.io/badge/DETECTION-ULTRALYTICS%20YOLO-F28C1B?style=for-the-badge&logo=yolo&logoColor=white" alt="YOLO" /></a>
   <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/BACKEND-FASTAPI-0E4A63?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" /></a>
-  <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/DEPLOY-DOCKER%20COMPOSE-3BB8C3?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-ALL%20RIGHTS%20RESERVED-FFB547?style=for-the-badge&logo=open-source-initiative&logoColor=0E4A63" alt="License" /></a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/FR%20Covered-22%20Requirements-0E4A63?style=flat-square" alt="FR" />
   <img src="https://img.shields.io/badge/Research%20Experiments-12%20Studies-1E8FA8?style=flat-square" alt="Experiments" />
-  <img src="https://img.shields.io/badge/Test%20Suites-24%20Scenarios-F28C1B?style=flat-square" alt="Tests" />
+  <img src="https://img.shields.io/badge/Test%20Plan-T01%E2%80%93T24-F28C1B?style=flat-square" alt="Tests" />
   <img src="https://img.shields.io/badge/GitHub%20Issues-18%20Tracked-3BB8C3?style=flat-square" alt="Issues" />
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-grey?style=flat-square&logo=linux" alt="Platform" />
 </p>
@@ -59,33 +58,36 @@
 
 ## 1. Điểm Nổi Bật Của Hệ Thống
 
+> [!NOTE]
+> Các mục dưới đây mô tả **mục tiêu thiết kế** kèm **hiện trạng đã kiểm chứng**. Chất lượng trên video giao thông thật (mAP, IDF1, Event F1) **chưa được đo**; nguồn ghi nhận chính thức là [Docs/implementation-status.md](Docs/implementation-status.md).
+
 <table>
   <tr>
     <td width="33%" align="top">
       <h3>🎯 Nhận Thức Đa Đối Tượng</h3>
-      Tích hợp mô hình <strong>YOLOv11</strong> với bộ adapter trừu tượng hóa, ánh xạ chính xác 4 nhóm phương tiện giao thông trọng tâm tại Việt Nam (xe máy, ô tô, xe tải, xe buýt) cùng người đi bộ.
+      Adapter <strong>Ultralytics YOLO</strong> (YOLOv8/YOLO11, chọn checkpoint qua cấu hình) ánh xạ nhãn theo <em>tên lớp</em> của checkpoint về 4 nhóm xe (xe máy, ô tô, xe buýt, xe tải) cùng người đi bộ.<br/><sub>Hiện trạng: adapter và ánh xạ nhãn đã có test; chưa benchmark trên video Việt Nam.</sub>
     </td>
     <td width="33%" align="top">
       <h3>🔄 Theo Dõi &amp; Đếm Lượt Chuẩn Xác</h3>
-      Sử dụng thuật toán <strong>ByteTrack</strong> duy trì ID liên tục, kết hợp kiểm tra giao cắt đoạn thẳng hữu hạn <strong>LineCrossing</strong> để đếm lưu lượng theo Lượt xe (Passage), không đếm trùng khi rung lắc hay đổi ID.
+      Baseline <strong>IoUTracker</strong> hai ngưỡng độ tin cậy (chịu được detector đổi nhãn car/truck/bus) kết hợp giao cắt đoạn thẳng hữu hạn <strong>LineCrossing</strong>; mỗi lượt xe (Passage) chỉ được đếm một lần trên mỗi vạch, kể cả khi rung quanh vạch.<br/><sub>Hiện trạng: chưa tích hợp ByteTrack/BoT-SORT tham chiếu; chưa tự nối lượt xe khi đổi track ID.</sub>
     </td>
     <td width="33%" align="top">
       <h3>🚦 Bắt Vi Phạm Theo Crossing Time</h3>
-      Quy tắc phát hiện vượt đèn đỏ được xác định chính xác tại <strong>thời điểm cắt vạch dừng (crossing timestamp)</strong>, loại trừ 100% trường hợp bắt nhầm khi xe qua vạch lúc đèn xanh rồi mới chuyển sang đỏ.
+      Rule vượt đèn đỏ xét trạng thái đèn tại <strong>thời điểm cắt vạch dừng (crossing timestamp)</strong>, nên xe qua vạch lúc đèn xanh rồi đèn mới chuyển đỏ không bị gắn nghi vấn.<br/><sub>Hiện trạng: rule thử nghiệm, đúng trên kịch bản synthetic; chưa kiểm tra diễn biến sau vạch, chưa bật trong worker.</sub>
     </td>
   </tr>
   <tr>
     <td width="33%" align="top">
       <h3>🛡️ Chống Trùng Lặp Thông Minh</h3>
-      Cơ chế <strong>Passage Deduplication</strong> khóa sự kiện theo lượt xe và cửa sổ dung sai thời gian. Phân tách rạch ròi hai xe vi phạm đi sát nhau, chống nhân bản hồ sơ khi pipeline gặp lỗi phải retry.
+      <strong>EventDeduplicator</strong> khóa sự kiện theo <code>dedup_key</code> của lượt xe; hai xe khác nhau vi phạm cùng lúc vẫn được giữ riêng.<br/><sub>Hiện trạng: khóa trong RAM theo run; chưa có ràng buộc DB chống trùng khi retry.</sub>
     </td>
     <td width="33%" align="top">
       <h3>📸 Đóng Gói Bằng Chứng Toàn Diện</h3>
-      Tự động trích xuất hồ sơ chứng cứ pháp lý 3 thành phần: ảnh toàn cảnh có lớp phủ chú thích (Overlay), ảnh phóng to đối tượng vi phạm (Crop), và video clip ngữ cảnh 5–7 giây từ bộ đệm tuần hoàn.
+      Thiết kế hồ sơ 3 thành phần: ảnh toàn cảnh có chú thích (Overlay), ảnh cắt phương tiện (Crop) và clip ngữ cảnh lấy từ bộ đệm tuần hoàn.<br/><sub>Hiện trạng: <code>EvidenceBuilder</code> thử nghiệm, FPS cố định, chưa nối worker/API.</sub>
     </td>
     <td width="33%" align="top">
       <h3>👥 Luồng Duyệt Con Người (Human-in-the-Loop)</h3>
-      Hệ thống <strong>không tự ý phạt tự động</strong>. Cung cấp bảng điều khiển Web và REST API chuẩn mực để người vận hành kiểm duyệt, ghi chú lý do và lưu vết kiểm toán (Audit Trail) minh bạch.
+      Hệ thống <strong>không tự ý phạt tự động</strong>: mọi sự kiện chỉ là <em>nghi vấn</em> chờ người vận hành duyệt hoặc bác bỏ kèm lý do.<br/><sub>Hiện trạng: endpoint duyệt prototype, chưa xác thực/RBAC, chưa lưu lịch sử duyệt; giao diện web là bản mô phỏng.</sub>
     </td>
   </tr>
 </table>
@@ -98,7 +100,7 @@
   <img src="assets/workflow.svg" alt="Traffic AI End-to-End Workflow" width="100%" />
 </p>
 
-Hệ thống được thiết kế theo nguyên lý phân tách trách nhiệm (Separation of Concerns), dữ liệu luân chuyển một chiều giữa các module độc lập thông qua hợp đồng dữ liệu chuẩn hóa:
+Hệ thống được thiết kế theo nguyên lý phân tách trách nhiệm (Separation of Concerns), dữ liệu luân chuyển một chiều giữa các module độc lập thông qua hợp đồng dữ liệu chuẩn hóa. Sơ đồ thể hiện **kiến trúc mục tiêu**; worker hiện chạy nhánh đọc video → YOLO → IoUTracker → đếm qua vạch → DB:
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E4A63','primaryTextColor':'#FFFFFF','primaryBorderColor':'#3BB8C3','lineColor':'#F28C1B','secondaryColor':'#082A38','tertiaryColor':'#0E4A63','edgeLabelBackground':'#0E4A63','textColor':'#FFFFFF'}}}%%
@@ -119,7 +121,7 @@ flowchart TD
         F --> H["Finite LineCrossing (Cắt vạch dừng hai chiều)"]
         H --> I["PassageCounter (Tăng số đếm lưu lượng)"]
         H & G --> J{"Kiểm Tra Vượt Đèn Đỏ\n(Light Color tại Crossing?)"}
-        F --> K{"Kiểm Tra Ngược Chiều\n(Góc Vector lệch > 120°?)"}
+        F --> K{"Kiểm Tra Ngược Chiều\n(Góc Vector lệch ≥ 135°?)"}
         J -- "Đèn Đỏ & Qua Vạch" --> L["Sinh Sự Kiện Nghi Vấn Vượt Đỏ"]
         K -- "Đi Ngược Hướng" --> M["Sinh Sự Kiện Nghi Vấn Ngược Chiều"]
         L & M --> N["Passage Deduplicator (Chống Trùng Lặp Sự Kiện)"]
@@ -341,23 +343,26 @@ Toàn bộ **18 gói công việc (Issues)** đã được khởi tạo trực t
 <summary><strong>🔍 Nhấn vào đây để xem chi tiết Danh mục API Endpoints &amp; Mã Nguồn</strong></summary>
 
 ### Danh mục REST API (FastAPI)
-| Phương Thức | Endpoint URI | Mô Tả Chức Năng | Phân Quyền |
+
+Bảng dưới là các endpoint **đã có trong mã nguồn** ([backend/api/main.py](backend/api/main.py)). API hiện **chưa có xác thực/phân quyền** nên chỉ chạy ở `127.0.0.1` cho phát triển.
+
+| Phương Thức | Endpoint URI | Mô Tả Chức Năng | Hiện trạng |
 |:---:|---|---|:---:|
-| `GET` | `/health` | Kiểm tra tình trạng hoạt động của API và Database | Mọi người |
-| `POST` | `/runs` | Khởi tạo phiên phân tích video mới (offline / RTSP) | Admin |
-| `GET` | `/runs/{run_id}` | Lấy chi tiết trạng thái, tiến độ và thông số của một phiên | Operator, Admin |
-| `GET` | `/runs/{run_id}/counts` | Lấy bảng đếm lưu lượng phương tiện theo vạch và hướng | Operator, Admin |
-| `GET` | `/events` | Tra cứu danh sách sự kiện vi phạm (hỗ trợ lọc theo loại, ngày, trạng thái) | Operator, Admin |
-| `GET` | `/events/{event_id}` | Lấy đầy đủ thông tin chi tiết một sự kiện kèm metadata | Operator, Admin |
-| `POST` | `/events/{event_id}/review` | Cập nhật quyết định kiểm duyệt: `confirmed` hoặc `dismissed` | Operator, Admin |
-| `GET` | `/evidence/{run_id}/{event_id}/{file_name}` | Tải hoặc stream trực tiếp ảnh chú thích, ảnh crop hoặc video clip | Operator, Admin |
-| `GET` | `/reports/export` | Xuất báo cáo tổng kết lưu lượng và vi phạm ra file CSV/Excel | Operator, Admin |
+| `GET` | `/health` | Kiểm tra tình trạng API và cơ sở dữ liệu | Đã có |
+| `POST` | `/api/v1/runs` | Khóa cấu hình và đưa phiên phân tích video offline vào hàng đợi (worker chạy riêng) | Đã có, chỉ `source_type=file` |
+| `GET` | `/api/v1/runs/{run_id}` | Trạng thái, tiến độ và lỗi của phiên | Đã có |
+| `GET` | `/api/v1/runs/{run_id}/manifest` | Snapshot cấu hình, hash video/checkpoint/mã nguồn phục vụ tái lập | Đã có |
+| `GET` | `/api/v1/runs/{run_id}/counts` | Bảng đếm lưu lượng theo vạch, hướng và lớp xe | Đã có |
+| `GET` | `/api/v1/runs/{run_id}/events` | Sự kiện nghi vấn của phiên, lọc theo `event_type`, `review_status` | Đã có |
+| `POST` | `/api/v1/events/{event_id}/review` | Ghi quyết định `approved` / `dismissed` | Prototype, chưa auth |
+
+Các endpoint trong lộ trình (chưa có): tra cứu sự kiện toàn hệ thống, tải/stream file bằng chứng, xuất báo cáo CSV/Excel, phân quyền Operator/Admin (AIT-009, AIT-010, AIT-016).
 
 ### Hiện Trạng Đánh Giá Khoa Học (12 Thí Nghiệm E01–E12)
 - **E01 (Mô hình YOLO):** Đã có adapter và ánh xạ nhãn; đang chờ bộ trọng số và tập dữ liệu kiểm thử đường phố Việt Nam.
-- **E02 (Bộ theo dõi ByteTrack):** Đã có baseline IoUTracker; chuẩn bị tích hợp ByteTrack C++ reference library.
-- **E03 (Quy tắc sự kiện theo thời gian):** Đã cài đặt RedLightEngine & WrongWayEngine, kiểm chứng 100% PASS trên kịch bản synthetic.
-- **E04 (Chống trùng lặp theo lượt xe):** Đã cài đặt PassageDeduplicator, xác minh tỷ lệ trùng = 0% trên dữ liệu giả lập.
+- **E02 (Bộ theo dõi):** Đã có baseline IoUTracker; chưa tích hợp và so sánh ByteTrack/BoT-SORT tham chiếu.
+- **E03 (Quy tắc sự kiện theo thời gian):** RedLightEngine và WrongWayEngine là rule thử nghiệm, unit test pass trên kịch bản synthetic. Đây là kiểm thử logic, **không phải** Event F1 trên video thật.
+- **E04 (Chống trùng lặp theo lượt xe):** EventDeduplicator và bộ đếm một lượt/vạch có unit test synthetic; chưa đo tỷ lệ trùng trên video thật.
 - **E05–E12:** Đang trong lộ trình nghiên cứu của Milestone 2 và Milestone 3.
 
 </details>
@@ -400,7 +405,7 @@ Copy-Item .env.example .env
 ```
 
 > [!WARNING]
-> Tuyệt đối không xóa hoặc thay đổi giá trị `SECRET_KEY` bằng mật khẩu mặc định khi triển khai trên môi trường sản xuất. Luôn đảm bảo tệp `.env` nằm trong danh mục được `.gitignore` bảo vệ.
+> Luôn thay giá trị mẫu của `API_SECRET_KEY` bằng chuỗi ngẫu nhiên riêng và không dùng giá trị mặc định khi triển khai trên môi trường sản xuất. Luôn đảm bảo tệp `.env` nằm trong danh mục được `.gitignore` bảo vệ.
 
 **Bước 3: Chạy bộ kiểm thử tự động (Pytest)**
 ```powershell
@@ -413,13 +418,16 @@ python -m pytest -v
 python -m scripts.run_offline --video storage/uploads/sample_traffic.mp4 --checkpoint storage/models/yolov8n.pt --camera-config configs/camera_templates/intersection_sample.yaml
 ```
 
-**Bước 5: Khởi động máy chủ API & Giao diện kiểm duyệt**
+**Bước 5: Khởi động máy chủ API và worker**
 ```powershell
-# Khởi chạy máy chủ FastAPI Backend
+# Terminal 1: máy chủ FastAPI (chỉ nhận và tra cứu run, không chạy inference)
 python -m scripts.serve_api --port 8000
+
+# Terminal 2: worker nhận run trong hàng đợi và chạy pipeline
+python -m backend.workers.run_worker
 ```
-Truy cập tài liệu API tự động tại: `http://localhost:8000/docs`  
-Truy cập giao diện Web kiểm duyệt tại: `http://localhost:8000/` (hoặc mở trực tiếp `frontend/index.html`).
+Truy cập tài liệu API tự động tại: `http://localhost:8000/docs`<br/>
+Giao diện web hiện là **bản mô phỏng bố cục** chưa gọi API: mở trực tiếp `frontend/index.html` (xem [frontend/README.md](frontend/README.md)).
 
 ---
 
@@ -432,7 +440,7 @@ Truy cập giao diện Web kiểm duyệt tại: `http://localhost:8000/` (hoặ
 │   └── 📄 PULL_REQUEST_TEMPLATE.md
 ├── 📂 ai/                        # Các module nhận thức AI & Computer Vision
 │   ├── 📂 detection/             # Adapter phát hiện đối tượng YOLO
-│   ├── 📂 tracking/              # Bộ theo dõi đa đối tượng ByteTrack & IoU
+│   ├── 📂 tracking/              # Baseline IoUTracker (+ lớp tương thích ByteTrack)
 │   └── 📂 traffic_light/         # Bộ phân loại màu đèn giao thông
 ├── 📂 assets/                    # Tài nguyên đồ họa vector động (SMIL)
 │   ├── 🖼️ banner.svg             # Banner nhận diện thương hiệu
@@ -448,7 +456,7 @@ Truy cập giao diện Web kiểm duyệt tại: `http://localhost:8000/` (hoặ
 ├── 📂 datasets/                  # Danh mục dữ liệu và tập split (train/val/test)
 ├── 📂 Docs/                      # 18 tài liệu thiết kế & quản trị chi tiết
 ├── 📂 evaluation/                # Công cụ đánh giá khoa học chỉ số F1/mAP
-├── 📂 frontend/                  # Giao diện Web kiểm duyệt sự kiện
+├── 📂 frontend/                  # Bản mô phỏng giao diện kiểm duyệt (chưa nối API)
 ├── 📂 issue-drafts/              # 18 bản nháp chi tiết chuẩn 14 đề mục
 ├── 📂 processing/                # Lõi xử lý video, cắt vạch và bằng chứng
 │   ├── 📂 contracts/             # Pydantic schemas (Frame, Track, Event)
@@ -457,7 +465,7 @@ Truy cập giao diện Web kiểm duyệt tại: `http://localhost:8000/` (hoặ
 │   ├── 📂 passage/               # Cắt vạch dừng LineCrossing và đếm xe
 │   └── 📂 source/                # Video reader và Ring FrameBuffer
 ├── 📂 scripts/                   # Điểm vào thực thi dòng lệnh (CLI, API, Offline)
-├── 📂 tests/                     # 24 kịch bản kiểm thử tự động Pytest
+├── 📂 tests/                     # Unit + integration test Pytest (synthetic)
 ├── 📄 .env.example               # Mẫu cấu hình môi trường chuẩn
 ├── 📄 .gitignore                 # Bộ lọc loại trừ tệp nhạy cảm và binary nặng
 ├── 📄 LICENSE                    # Giấy phép bản quyền toàn phần All Rights Reserved

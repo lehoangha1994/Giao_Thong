@@ -221,7 +221,7 @@ class ProcessingPipeline:
         return active_tracks
 
     def _count_crossings(self, tracks, counter) -> None:
-        """Đếm cắt vạch hữu hạn cho từng lượt xe, vạch và hướng độc lập."""
+        """Đếm cắt vạch hữu hạn: mỗi lượt xe tối đa một lần trên mỗi vạch."""
         for track in tracks:
             if len(track.trajectory) < 2:
                 continue

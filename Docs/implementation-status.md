@@ -10,6 +10,9 @@ Cập nhật 15/11/2026 sau khi chỉnh bộ khung. Tài liệu này là nguồn
 - IoUTracker được đặt tên đúng; ByteTrackAdapter cũ chỉ là lớp tương thích, chưa là ByteTrack tham chiếu.
 - Danh mục dữ liệu/splits, bộ ghép và đánh giá sự kiện, cấu hình thí nghiệm E03 và CLI.
 - Docstring/comment tiếng Việt, README theo mô-đun và cây thư mục có chú thích.
+- 18/11/2026: IoUTracker ghép chung các lớp xe (car/truck/bus/motorcycle) và chọn nhãn theo bỏ phiếu để detector đổi nhãn không sinh track/passage mới; ngưỡng độ tin cậy cấu hình được.
+- 18/11/2026: PassageCounter đếm mỗi passage tối đa một lần trên mỗi vạch (theo hướng cắt đầu tiên); rung quanh vạch không còn sinh lượt chiều ngược.
+- 18/11/2026: observations.jsonl không ghi lặp trajectory ở mỗi frame, kích thước tăng tuyến tính theo số frame/track.
 
 ## Mức triển khai các chức năng
 

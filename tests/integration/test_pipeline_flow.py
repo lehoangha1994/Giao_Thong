@@ -167,8 +167,8 @@ def line():
     return LineCrossingDetector("line-1", (1.0, 5.0), (10.0, 5.0), (0.0, 1.0))
 
 
-def test_pipeline_counts_once_per_passage_line_direction_and_streams_results(line):
-    """Đi qua lại cùng vạch không làm đếm lặp cùng passage/vạch/hướng."""
+def test_pipeline_counts_once_per_passage_and_line_and_streams_results(line):
+    """Đi qua lại cùng vạch chỉ đếm một lượt theo hướng cắt đầu tiên."""
     source, detector, tracker = MemorySource(), MemoryDetector(), MemoryTracker()
     analyses, progress = [], []
     result = ProcessingPipeline(source, detector, tracker, counting_lines=[line]).run(
@@ -179,7 +179,6 @@ def test_pipeline_counts_once_per_passage_line_direction_and_streams_results(lin
     assert result.counts == {
         "line-1": {
             "inbound": {"motorcycle": 1, "total": 1},
-            "outbound": {"motorcycle": 1, "total": 1},
         }
     }
     assert tracker.reset_calls == 1
