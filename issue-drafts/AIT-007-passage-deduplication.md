@@ -5,7 +5,7 @@
 - **Priority:** P0
 - **Milestone:** M1
 - **Traceability:** FR13; E04; T08, T09, T18
-- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E04); Docs/01_requirements.md; Docs/04_system_architecture.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E04); docs/01_requirements.md; docs/04_system_architecture.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng cơ chế khử trùng lặp sự kiện (Deduplication) liên kết
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1 & Mục 4 (E04)`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E04); Docs/01_requirements.md; Docs/04_system_architecture.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E04); docs/01_requirements.md; docs/04_system_architecture.md
 - **Mã yêu cầu (FR/E/T):** `FR13; E04; T08, T09, T18`
 - **Thành phần kiến trúc:** area:event-engine
 
@@ -70,8 +70,8 @@ Cửa sổ thời gian dedup quá lớn sẽ bỏ sót khi một xe vi phạm v�
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/01_requirements.md`
-- `Docs/07_experiment_and_evaluation.md`
+- `docs/01_requirements.md`
+- `docs/07_experiment_and_evaluation.md`
 
 ## 13. Definition of Done
 - [ ] Cơ chế khử trùng theo passage_id hoạt động chính xác.

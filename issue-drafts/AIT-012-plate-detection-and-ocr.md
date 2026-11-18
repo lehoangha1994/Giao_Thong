@@ -5,7 +5,7 @@
 - **Priority:** P1
 - **Milestone:** M2
 - **Traceability:** FR12; E06; T14
-- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E06); Docs/05_ai_model_design.md; Docs/07_experiment_and_evaluation.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E06); docs/05_ai_model_design.md; docs/07_experiment_and_evaluation.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng pipeline License Plate Recognition (LPR) gồm: phát hiện vị tr
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1 & Mục 4 (E06)`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E06); Docs/05_ai_model_design.md; Docs/07_experiment_and_evaluation.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E06); docs/05_ai_model_design.md; docs/07_experiment_and_evaluation.md
 - **Mã yêu cầu (FR/E/T):** `FR12; E06; T14`
 - **Thành phần kiến trúc:** area:perception
 
@@ -71,8 +71,8 @@ OCR chạy chậm trên CPU gây nghẽn; cần chỉ kích hoạt OCR trên key
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/05_ai_model_design.md`
-- `Docs/07_experiment_and_evaluation.md`
+- `docs/05_ai_model_design.md`
+- `docs/07_experiment_and_evaluation.md`
 
 ## 13. Definition of Done
 - [ ] Pipeline phát hiện và đọc biển số hoạt động.

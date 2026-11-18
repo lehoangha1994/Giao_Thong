@@ -5,7 +5,7 @@
 - **Priority:** P2
 - **Milestone:** M3
 - **Traceability:** FR19; E10; T15
-- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E10); Docs/05_ai_model_design.md; Docs/07_experiment_and_evaluation.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E10); docs/05_ai_model_design.md; docs/07_experiment_and_evaluation.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng công cụ hiệu chỉnh ma trận Homography từ 4 điểm chuẩ
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1 & Mục 4 (E10)`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E10); Docs/05_ai_model_design.md; Docs/07_experiment_and_evaluation.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E10); docs/05_ai_model_design.md; docs/07_experiment_and_evaluation.md
 - **Mã yêu cầu (FR/E/T):** `FR19; E10; T15`
 - **Thành phần kiến trúc:** area:geometry
 
@@ -70,8 +70,8 @@ Mặt đường dốc hoặc gồ ghề vi phạm giả định mặt phẳng (p
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/05_ai_model_design.md`
-- `Docs/07_experiment_and_evaluation.md`
+- `docs/05_ai_model_design.md`
+- `docs/07_experiment_and_evaluation.md`
 
 ## 13. Definition of Done
 - [ ] Module hình học và ước lượng tốc độ hoàn chỉnh.

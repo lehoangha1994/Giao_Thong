@@ -13,6 +13,7 @@ Cập nhật 15/11/2026 sau khi chỉnh bộ khung. Tài liệu này là nguồn
 - 18/11/2026: IoUTracker ghép chung các lớp xe (car/truck/bus/motorcycle) và chọn nhãn theo bỏ phiếu để detector đổi nhãn không sinh track/passage mới; ngưỡng độ tin cậy cấu hình được.
 - 18/11/2026: PassageCounter đếm mỗi passage tối đa một lần trên mỗi vạch (theo hướng cắt đầu tiên); rung quanh vạch không còn sinh lượt chiều ngược.
 - 18/11/2026: observations.jsonl không ghi lặp trajectory ở mỗi frame, kích thước tăng tuyến tính theo số frame/track.
+- 18/11/2026: thêm `scripts/check_env.py` (kiểm tra môi trường chỉ đọc); chuẩn hóa thư mục `docs/`, gom prompt vào `prompts/`, thêm README quy tắc issue.
 
 ## Mức triển khai các chức năng
 

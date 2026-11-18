@@ -5,7 +5,7 @@
 - **Priority:** P2
 - **Milestone:** M2
 - **Traceability:** FR16, FR20; T24
-- **Source of Truth:** Đề cương v3.1 Mục 3.1; Docs/01_requirements.md; Docs/13_api_and_interface_contracts.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1; docs/01_requirements.md; docs/13_api_and_interface_contracts.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng engine tích lũy mật độ phương tiện theo lưới không gi
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1; Docs/01_requirements.md; Docs/13_api_and_interface_contracts.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1; docs/01_requirements.md; docs/13_api_and_interface_contracts.md
 - **Mã yêu cầu (FR/E/T):** `FR16, FR20; T24`
 - **Thành phần kiến trúc:** area:analytics
 
@@ -71,8 +71,8 @@ Xe đỗ cố định trong thời gian dài làm bão hòa cực đại một �
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/01_requirements.md`
-- `Docs/13_api_and_interface_contracts.md`
+- `docs/01_requirements.md`
+- `docs/13_api_and_interface_contracts.md`
 
 ## 13. Definition of Done
 - [ ] Module Heatmap và Report xuất bản chính xác.

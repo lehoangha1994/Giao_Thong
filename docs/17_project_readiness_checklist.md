@@ -12,7 +12,7 @@
 
 | Hạng mục | Tiêu chí đánh giá | Trạng thái hiện tại | Mức độ ảnh hưởng | Chủ thể quyết định | Bằng chứng / Tệp đối chiếu |
 |---|---|---|---|---|---|
-| **Hồ sơ Thiết kế Kỹ thuật** | Hoàn thiện đủ 18 tệp tài liệu đặc tả Markdown (`docs/00` – `docs/17`) | **SẴN SÀNG (100%)** | Không có | Technical Lead | Đã tạo đầy đủ trong thư mục `Docs/` |
+| **Hồ sơ Thiết kế Kỹ thuật** | Hoàn thiện đủ 18 tệp tài liệu đặc tả Markdown (`docs/00` – `docs/17`) | **SẴN SÀNG (100%)** | Không có | Technical Lead | Đã tạo đầy đủ trong thư mục `docs/` |
 | **Ma trận Truy vết Yêu cầu** | Lập chỉ mục đủ 22 FR, 12 E, 24 T trong bảng CSV máy đọc được | **SẴN SÀNG (100%)** | Không có | Technical Lead | `docs/requirements-traceability.csv` |
 | **Sổ Hiện trạng Dự án** | Ghi nhận trung thực hiện trạng mã nguồn và các chức năng | **SẴN SÀNG (100%)** | Không có | Technical Lead | `docs/implementation-status.md` |
 | **Dữ liệu Video Thử nghiệm** | Video camera cố định ban ngày có đủ quyền sử dụng tại Việt Nam | **CHƯA SẴN SÀNG** | **Chặn luồng E2E** | Người thực hiện / Giảng viên | Cần thu thập tối thiểu 2–3 clip MP4 ngắn (1–2 phút) |

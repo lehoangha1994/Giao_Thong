@@ -5,7 +5,7 @@
 - **Priority:** P0
 - **Milestone:** M1
 - **Traceability:** FR04; E01, E08; T01, T04
-- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E01); Docs/05_ai_model_design.md; Docs/07_experiment_and_evaluation.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E01); docs/05_ai_model_design.md; docs/07_experiment_and_evaluation.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng YOLO Detector Adapter tuân thủ BaseDetector interface, thực hi�
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1 & Mục 4 (E01)`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E01); Docs/05_ai_model_design.md; Docs/07_experiment_and_evaluation.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E01); docs/05_ai_model_design.md; docs/07_experiment_and_evaluation.md
 - **Mã yêu cầu (FR/E/T):** `FR04; E01, E08; T01, T04`
 - **Thành phần kiến trúc:** area:perception
 
@@ -71,8 +71,8 @@ Thiếu weights pretrained tải tự động khi chạy offline không có mạ
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/05_ai_model_design.md`
-- `Docs/07_experiment_and_evaluation.md`
+- `docs/05_ai_model_design.md`
+- `docs/07_experiment_and_evaluation.md`
 
 ## 13. Definition of Done
 - [ ] Acceptance Criteria hoàn thành.

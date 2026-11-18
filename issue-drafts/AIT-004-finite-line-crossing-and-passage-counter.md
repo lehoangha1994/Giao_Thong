@@ -5,7 +5,7 @@
 - **Priority:** P0
 - **Milestone:** M1
 - **Traceability:** FR06, FR13; T12
-- **Source of Truth:** Đề cương v3.1 Mục 3.1; Docs/01_requirements.md; Docs/04_system_architecture.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1; docs/01_requirements.md; docs/04_system_architecture.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng thuật toán kiểm tra giao cắt giữa quỹ đạo chuyển đ�
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1; Docs/01_requirements.md; Docs/04_system_architecture.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1; docs/01_requirements.md; docs/04_system_architecture.md
 - **Mã yêu cầu (FR/E/T):** `FR06, FR13; T12`
 - **Thành phần kiến trúc:** area:passage
 
@@ -72,8 +72,8 @@ Quỹ đạo xe bị nhảy bước lớn (frame drop) dẫn đến đoạn nố
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/01_requirements.md`
-- `Docs/04_system_architecture.md`
+- `docs/01_requirements.md`
+- `docs/04_system_architecture.md`
 
 ## 13. Definition of Done
 - [ ] Thuật toán giao cắt đoạn thẳng hữu hạn được kiểm chứng bằng hình học vector.

@@ -20,7 +20,7 @@ body:
     attributes:
       label: "2. Nguồn Đặc tả (Source of Truth)"
       description: "Tài liệu, mục, mã yêu cầu (FR/E/T) hoặc quyết định kiến trúc liên quan."
-      placeholder: "- Nguồn tài liệu: Docs/04_system_architecture.md\n- Mã truy vết: FR01, T12"
+      placeholder: "- Nguồn tài liệu: docs/04_system_architecture.md\n- Mã truy vết: FR01, T12"
     validations:
       required: true
   - type: textarea

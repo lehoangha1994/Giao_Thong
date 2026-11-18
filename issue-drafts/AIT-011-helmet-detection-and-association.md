@@ -5,7 +5,7 @@
 - **Priority:** P1
 - **Milestone:** M2
 - **Traceability:** FR11; E05; T10, T11
-- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E05); Docs/05_ai_model_design.md; Docs/07_experiment_and_evaluation.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E05); docs/05_ai_model_design.md; docs/07_experiment_and_evaluation.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng pipeline phát hiện mũ bảo hiểm gồm: phát hiện người,
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1 & Mục 4 (E05)`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E05); Docs/05_ai_model_design.md; Docs/07_experiment_and_evaluation.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E05); docs/05_ai_model_design.md; docs/07_experiment_and_evaluation.md
 - **Mã yêu cầu (FR/E/T):** `FR11; E05; T10, T11`
 - **Thành phần kiến trúc:** area:perception
 
@@ -69,8 +69,8 @@ Góc camera từ xa khiến vùng đầu quá nhỏ (dưới 15px) dẫn đến 
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/05_ai_model_design.md`
-- `Docs/07_experiment_and_evaluation.md`
+- `docs/05_ai_model_design.md`
+- `docs/07_experiment_and_evaluation.md`
 
 ## 13. Definition of Done
 - [ ] Thuật toán association người-xe hoạt động ổn định.

@@ -5,7 +5,7 @@
 - **Priority:** P2
 - **Milestone:** M3
 - **Traceability:** FR21; E08, E11; T16
-- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E08, E11); Docs/12_deployment_and_mlops.md; Docs/07_experiment_and_evaluation.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E08, E11); docs/12_deployment_and_mlops.md; docs/07_experiment_and_evaluation.md
 
 ---
 
@@ -17,7 +17,7 @@ Thiết lập pipeline export mô hình YOLO sang ONNX và TensorRT engine, th�
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1 & Mục 4 (E08, E11)`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E08, E11); Docs/12_deployment_and_mlops.md; Docs/07_experiment_and_evaluation.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E08, E11); docs/12_deployment_and_mlops.md; docs/07_experiment_and_evaluation.md
 - **Mã yêu cầu (FR/E/T):** `FR21; E08, E11; T16`
 - **Thành phần kiến trúc:** area:perception
 
@@ -70,8 +70,8 @@ Môi trường máy phát triển của một số thành viên không có GPU N
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/12_deployment_and_mlops.md`
-- `Docs/07_experiment_and_evaluation.md`
+- `docs/12_deployment_and_mlops.md`
+- `docs/07_experiment_and_evaluation.md`
 
 ## 13. Definition of Done
 - [ ] Quy trình export và benchmark hoạt động.

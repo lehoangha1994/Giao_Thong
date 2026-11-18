@@ -5,7 +5,7 @@
 - **Priority:** P0
 - **Milestone:** M1
 - **Traceability:** FR09; E03; T05–T07
-- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E03); Docs/01_requirements.md; Docs/05_ai_model_design.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E03); docs/01_requirements.md; docs/05_ai_model_design.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng WrongWayEngine phân tích quỹ đạo tích lũy của phương ti
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1 & Mục 4 (E03)`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E03); Docs/01_requirements.md; Docs/05_ai_model_design.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E03); docs/01_requirements.md; docs/05_ai_model_design.md
 - **Mã yêu cầu (FR/E/T):** `FR09; E03; T05–T07`
 - **Thành phần kiến trúc:** area:event-engine
 
@@ -70,8 +70,8 @@ Camera góc xiên gây biến dạng hình học làm sai lệch góc vector 2D;
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/01_requirements.md`
-- `Docs/11_testing_strategy.md`
+- `docs/01_requirements.md`
+- `docs/11_testing_strategy.md`
 
 ## 13. Definition of Done
 - [ ] Phủ đầy đủ 3 ca kiểm thử T05–T07.

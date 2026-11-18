@@ -5,7 +5,7 @@
 - **Priority:** P2
 - **Milestone:** M3
 - **Traceability:** FR21, FR22; E12; T20
-- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E12); Docs/12_deployment_and_mlops.md; Docs/04_system_architecture.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E12); docs/12_deployment_and_mlops.md; docs/04_system_architecture.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng Dockerfile chuẩn hóa, cấu hình docker-compose.yml đa dịch v
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1 & Mục 4 (E12)`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E12); Docs/12_deployment_and_mlops.md; Docs/04_system_architecture.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E12); docs/12_deployment_and_mlops.md; docs/04_system_architecture.md
 - **Mã yêu cầu (FR/E/T):** `FR21, FR22; E12; T20`
 - **Thành phần kiến trúc:** area:streaming
 
@@ -73,8 +73,8 @@ Dung lượng Docker image quá lớn do cài đặt CUDA/PyTorch; cần tối �
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/12_deployment_and_mlops.md`
-- `Docs/15_troubleshooting_and_operations.md`
+- `docs/12_deployment_and_mlops.md`
+- `docs/15_troubleshooting_and_operations.md`
 
 ## 13. Definition of Done
 - [ ] Đóng gói hoàn chỉnh toàn bộ hệ thống bằng Docker Compose.

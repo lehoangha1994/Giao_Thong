@@ -5,7 +5,7 @@
 - **Priority:** P0
 - **Milestone:** M1
 - **Traceability:** FR05; E02; T08
-- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E02); Docs/05_ai_model_design.md; Docs/07_experiment_and_evaluation.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E02); docs/05_ai_model_design.md; docs/07_experiment_and_evaluation.md
 
 ---
 
@@ -17,7 +17,7 @@ Cung cấp kiến trúc adapter theo dõi đối tượng đồng nhất, duy tr
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1 & Mục 4 (E02)`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E02); Docs/05_ai_model_design.md; Docs/07_experiment_and_evaluation.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E02); docs/05_ai_model_design.md; docs/07_experiment_and_evaluation.md
 - **Mã yêu cầu (FR/E/T):** `FR05; E02; T08`
 - **Thành phần kiến trúc:** area:tracking
 
@@ -72,8 +72,8 @@ Hiện tượng ID switch trong giao thông đông đúc, tắc đường hoặc
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/05_ai_model_design.md`
-- `Docs/11_testing_strategy.md`
+- `docs/05_ai_model_design.md`
+- `docs/11_testing_strategy.md`
 
 ## 13. Definition of Done
 - [ ] BaseTracker interface được áp dụng chuẩn mực.

@@ -5,7 +5,7 @@
 - **Priority:** P0
 - **Milestone:** M1
 - **Traceability:** FR14; T12, T17, T22
-- **Source of Truth:** Đề cương v3.1 Mục 3.1; Docs/01_requirements.md; Docs/04_system_architecture.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1; docs/01_requirements.md; docs/04_system_architecture.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng EvidenceBuilder lấy khung hình từ bộ đệm tuần hoàn Fram
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1; Docs/01_requirements.md; Docs/04_system_architecture.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1; docs/01_requirements.md; docs/04_system_architecture.md
 - **Mã yêu cầu (FR/E/T):** `FR14; T12, T17, T22`
 - **Thành phần kiến trúc:** area:evidence
 
@@ -72,8 +72,8 @@ Ghi video MP4 thời gian thực bằng VideoWriter trên CPU có thể gây ngh
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/01_requirements.md`
-- `Docs/04_system_architecture.md`
+- `docs/01_requirements.md`
+- `docs/04_system_architecture.md`
 
 ## 13. Definition of Done
 - [ ] EvidenceBuilder tạo đủ ảnh tĩnh và video clip.

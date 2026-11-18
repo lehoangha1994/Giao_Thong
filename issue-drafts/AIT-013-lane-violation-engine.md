@@ -5,7 +5,7 @@
 - **Priority:** P1
 - **Milestone:** M2
 - **Traceability:** FR10; E07; T13
-- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E07); Docs/01_requirements.md; Docs/05_ai_model_design.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E07); docs/01_requirements.md; docs/05_ai_model_design.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng LaneViolationEngine kiểm tra loại phương tiện đối chiếu
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1 & Mục 4 (E07)`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E07); Docs/01_requirements.md; Docs/05_ai_model_design.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E07); docs/01_requirements.md; docs/05_ai_model_design.md
 - **Mã yêu cầu (FR/E/T):** `FR10; E07; T13`
 - **Thành phần kiến trúc:** area:event-engine
 
@@ -70,8 +70,8 @@ Sai lệch phối cảnh khi xe to (xe buýt, xe tải) che lấp vạch kẻ đ
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/01_requirements.md`
-- `Docs/11_testing_strategy.md`
+- `docs/01_requirements.md`
+- `docs/11_testing_strategy.md`
 
 ## 13. Definition of Done
 - [ ] Động cơ phát hiện sai làn theo luật cấu hình hoạt động.

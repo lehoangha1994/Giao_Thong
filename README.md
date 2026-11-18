@@ -27,7 +27,7 @@
   <img src="https://img.shields.io/badge/FR-22%20y%C3%AAu%20c%E1%BA%A7u-0E4A63?style=flat-square" alt="22 yêu cầu chức năng" />
   <img src="https://img.shields.io/badge/Th%C3%AD%20nghi%E1%BB%87m-E01%E2%80%93E12-1E8FA8?style=flat-square" alt="Thí nghiệm E01–E12" />
   <img src="https://img.shields.io/badge/K%E1%BB%8Bch%20b%E1%BA%A3n%20test-T01%E2%80%93T24-F28C1B?style=flat-square" alt="Kịch bản test T01–T24" />
-  <img src="https://img.shields.io/badge/pytest-95%20passed%20(synthetic)-3BB8C3?style=flat-square" alt="95 test pass trên dữ liệu synthetic" />
+  <img src="https://img.shields.io/badge/pytest-98%20passed%20(synthetic)-3BB8C3?style=flat-square" alt="98 test pass trên dữ liệu synthetic" />
 </p>
 
 ---
@@ -36,7 +36,7 @@
 > **BẢN QUYỀN (ALL RIGHTS RESERVED):** Bản quyền © 2026 thuộc về **LÊ HOÀNG HÀ**. Mã nguồn, thiết kế và tài liệu trong kho này được bảo hộ; không sao chép, sửa đổi, phân phối lại hoặc thương mại hóa khi chưa có chấp thuận bằng văn bản của tác giả. Quyền truy cập kho không đồng nghĩa với được cấp phép. Chi tiết tại [LICENSE](LICENSE).
 
 > [!NOTE]
-> **Trạng thái hiện tại (18/11/2026):** dự án đang ở mốc **M1**. Luồng **video offline → YOLO → IoUTracker → đếm qua vạch → SQLite/artifact** đã chạy được qua CLI, API và worker, được kiểm thử bằng dữ liệu synthetic. **Chưa có kết quả đo trên video giao thông thật** (mAP, IDF1, Event F1). Nguồn ghi nhận chính thức: [Docs/implementation-status.md](Docs/implementation-status.md).
+> **Trạng thái hiện tại (18/11/2026):** dự án đang ở mốc **M1**. Luồng **video offline → YOLO → IoUTracker → đếm qua vạch → SQLite/artifact** đã chạy được qua CLI, API và worker, được kiểm thử bằng dữ liệu synthetic. **Chưa có kết quả đo trên video giao thông thật** (mAP, IDF1, Event F1). Nguồn ghi nhận chính thức: [docs/implementation-status.md](docs/implementation-status.md).
 
 ## 📑 Mục Lục
 
@@ -67,7 +67,7 @@
 
 ## 2. Tính năng và trạng thái
 
-Mức hoàn thiện dùng bốn bậc: **Chưa triển khai** · **Chạy được trong điều kiện nêu rõ** · **Đã đánh giá** · **Đã tối ưu**. Hiện **chưa FR nào đạt "Đã đánh giá"** vì chưa có dữ liệu thật có nhãn. Ma trận truy vết đầy đủ: [Docs/requirements-traceability.csv](Docs/requirements-traceability.csv).
+Mức hoàn thiện dùng bốn bậc: **Chưa triển khai** · **Chạy được trong điều kiện nêu rõ** · **Đã đánh giá** · **Đã tối ưu**. Hiện **chưa FR nào đạt "Đã đánh giá"** vì chưa có dữ liệu thật có nhãn. Ma trận truy vết đầy đủ: [docs/requirements-traceability.csv](docs/requirements-traceability.csv).
 
 | FR | Khả năng hiện có | Mức hoàn thiện | Điều kiện hoặc giới hạn | Bằng chứng |
 |:---:|---|:---:|---|---|
@@ -160,11 +160,11 @@ flowchart LR
     class A2,U planned
 ```
 
-Ranh giới thật trong mã: `processing/` không phụ thuộc FastAPI hay SQLAlchemy; pipeline giao tiếp với worker qua callback và contract Pydantic trong [processing/contracts/](processing/contracts/). API **không chạy inference**, chỉ khóa cấu hình và đưa phiên vào hàng đợi trong DB; worker là tiến trình riêng. Các quyết định kiến trúc: [Docs/16_architecture_decision_records.md](Docs/16_architecture_decision_records.md).
+Ranh giới thật trong mã: `processing/` không phụ thuộc FastAPI hay SQLAlchemy; pipeline giao tiếp với worker qua callback và contract Pydantic trong [processing/contracts/](processing/contracts/). API **không chạy inference**, chỉ khóa cấu hình và đưa phiên vào hàng đợi trong DB; worker là tiến trình riêng. Các quyết định kiến trúc: [docs/16_architecture_decision_records.md](docs/16_architecture_decision_records.md).
 
 ## 5. Quickstart
 
-**Điều kiện tiên quyết:** Windows 10/11 hoặc Linux 64-bit; Python **3.13** (đã kiểm tra với 3.13.9 trên Windows; 3.12 chưa kiểm tra); không bắt buộc GPU. Cấu hình chi tiết: [Docs/08_environment_and_setup.md](Docs/08_environment_and_setup.md).
+**Điều kiện tiên quyết:** Windows 10/11 hoặc Linux 64-bit; Python **3.13** (đã kiểm tra với 3.13.9 trên Windows; 3.12 chưa kiểm tra); không bắt buộc GPU. Cấu hình chi tiết: [docs/08_environment_and_setup.md](docs/08_environment_and_setup.md).
 
 **Bước 1: Tạo môi trường và cài dependency**
 
@@ -189,13 +189,19 @@ cp .env.example .env
 > [!WARNING]
 > Thay giá trị mẫu `API_SECRET_KEY` trong `.env` bằng chuỗi ngẫu nhiên riêng. Không commit `.env`, video, checkpoint hay dữ liệu nhận dạng (đã chặn trong [.gitignore](.gitignore)).
 
-**Bước 2: Chạy kiểm thử** (không cần model, video hay mạng)
+**Bước 2: Kiểm tra môi trường và chạy kiểm thử** (không cần model, video hay mạng)
+
+```bash
+python -m scripts.check_env
+```
+
+Lệnh chỉ đọc, liệt kê phiên bản Python/thư viện, thiết bị CPU/CUDA, cấu hình và checkpoint. `[FAIL]` ở một thư viện bắt buộc nghĩa là cần cài lại `requirements.txt`; `[WARN]` (thiếu checkpoint, không có GPU) không chặn test hay API.
 
 ```bash
 python -m pytest -q
 ```
 
-Kết quả mong đợi tại lần kiểm tra gần nhất: `95 passed`. Đây là kiểm thử logic trên dữ liệu synthetic.
+Kết quả mong đợi tại lần kiểm tra gần nhất: `98 passed`. Đây là kiểm thử logic trên dữ liệu synthetic.
 
 **Bước 3: Thử bộ đánh giá sự kiện với dữ liệu giả lập kèm sẵn**
 
@@ -241,7 +247,7 @@ Tài liệu API tương tác: `http://127.0.0.1:8000/docs`; kiểm tra sống: `
 | `GET` | `/api/v1/runs/{run_id}/events` | Sự kiện nghi vấn, lọc `event_type`, `review_status` | Đã có |
 | `POST` | `/api/v1/events/{event_id}/review` | Ghi `approved`/`dismissed` | Prototype, chưa auth |
 
-Đặc tả mục tiêu: [Docs/13_api_and_interface_contracts.md](Docs/13_api_and_interface_contracts.md).
+Đặc tả mục tiêu: [docs/13_api_and_interface_contracts.md](docs/13_api_and_interface_contracts.md).
 </details>
 
 ## 6. Cấu hình và vận hành
@@ -250,18 +256,18 @@ Tài liệu API tương tác: `http://127.0.0.1:8000/docs`; kiểm tra sống: `
 - **Cấu hình camera** (YAML, có `version`): `roi_polygons`, `counting_lines` (đoạn `p1`–`p2`, `direction_vector` quy ước chiều *inbound*, `applied_classes`), `traffic_lights` (ROI đèn gắn với vạch), `wrong_way_zones`. Tọa độ theo pixel của `resolution`.
 - **Đổi cấu hình khi đang chạy:** không hỗ trợ. Mỗi phiên khóa snapshot cấu hình, hash video, checkpoint và mã khi tạo; worker từ chối chạy nếu chúng đổi sau đó. Muốn đổi cấu hình thì tạo phiên mới.
 - **Chọn model:** `--checkpoint` (CLI), `model_path`/`model_name` (API) hoặc `MODEL_PATH` trong `.env`. Ngưỡng tin cậy: `DETECTION_CONF_THRESHOLD`; lấy mẫu frame: `SAMPLING_STRIDE` (giữ nguyên thời gian nguồn).
-- **Lỗi phổ biến:** độ phân giải video khác cấu hình camera; thiếu checkpoint; chiều `inbound`/`outbound` ngược thực tế do `direction_vector`; phiên kẹt ở `processing` khi worker bị tắt đột ngột. Hướng xử lý: [Docs/15_troubleshooting_and_operations.md](Docs/15_troubleshooting_and_operations.md).
+- **Lỗi phổ biến:** độ phân giải video khác cấu hình camera; thiếu checkpoint; chiều `inbound`/`outbound` ngược thực tế do `direction_vector`; phiên kẹt ở `processing` khi worker bị tắt đột ngột. Hướng xử lý: [docs/15_troubleshooting_and_operations.md](docs/15_troubleshooting_and_operations.md).
 
 ## 7. Dữ liệu và mô hình
 
-- **Dữ liệu:** [datasets/manifest.csv](datasets/manifest.csv) hiện **chỉ có dòng tiêu đề, chưa đăng ký video thật**; các split trong [datasets/splits/](datasets/splits/) đang trống. Quy ước cột, chia split theo phiên quay gốc và yêu cầu quyền sử dụng: [datasets/README.md](datasets/README.md), [Docs/06_dataset_and_data_pipeline.md](Docs/06_dataset_and_data_pipeline.md).
+- **Dữ liệu:** [datasets/manifest.csv](datasets/manifest.csv) hiện **chỉ có dòng tiêu đề, chưa đăng ký video thật**; các split trong [datasets/splits/](datasets/splits/) đang trống. Quy ước cột, chia split theo phiên quay gốc và yêu cầu quyền sử dụng: [datasets/README.md](datasets/README.md), [docs/06_dataset_and_data_pipeline.md](docs/06_dataset_and_data_pipeline.md).
 - **Không chia sẻ dữ liệu mẫu:** repo không kèm video, ảnh hay dữ liệu nhận dạng; test tự tạo media nhỏ trong thư mục tạm.
-- **Mô hình:** chưa có checkpoint fine-tune. Adapter nhận checkpoint Ultralytics cục bộ; lớp được ánh xạ theo **tên lớp** của checkpoint (`motorcycle`, `car`, `bus`, `truck`, `person`), không theo mã COCO cố định. Hash SHA-256 của checkpoint được ghi vào manifest mỗi phiên. Thiết kế: [Docs/05_ai_model_design.md](Docs/05_ai_model_design.md).
+- **Mô hình:** chưa có checkpoint fine-tune. Adapter nhận checkpoint Ultralytics cục bộ; lớp được ánh xạ theo **tên lớp** của checkpoint (`motorcycle`, `car`, `bus`, `truck`, `person`), không theo mã COCO cố định. Hash SHA-256 của checkpoint được ghi vào manifest mỗi phiên. Thiết kế: [docs/05_ai_model_design.md](docs/05_ai_model_design.md).
 - **Giới hạn camera:** một camera cố định; tọa độ vạch/ROI phải đo lại cho từng góc quay.
 
 ## 8. Thực nghiệm
 
-Danh mục và giao thức: [Docs/07_experiment_and_evaluation.md](Docs/07_experiment_and_evaluation.md), cấu hình trong [experiments/](experiments/). Hướng nghiên cứu chính là **E03** (xác nhận theo thời gian) và **E04** (chống trùng theo lượt xe); **E05** (liên kết người–xe) là hướng bổ sung.
+Danh mục và giao thức: [docs/07_experiment_and_evaluation.md](docs/07_experiment_and_evaluation.md), cấu hình trong [experiments/](experiments/). Hướng nghiên cứu chính là **E03** (xác nhận theo thời gian) và **E04** (chống trùng theo lượt xe); **E05** (liên kết người–xe) là hướng bổ sung.
 
 | Thí nghiệm | Dữ liệu/split | Cấu hình và máy | Metric | Kết quả | Artifact/lệnh |
 |---|---|---|---|---|---|
@@ -280,10 +286,10 @@ python -m pytest -q          # toàn bộ
 python -m pytest tests/unit  # chỉ unit test
 ```
 
-- **Lần chạy gần nhất (18/11/2026, Python 3.13.9, Windows):** `95 passed`, không skip.
+- **Lần chạy gần nhất (18/11/2026, Python 3.13.9, Windows):** `98 passed`, không skip.
 - **Phạm vi:** unit (contract, hình học cắt vạch, bộ đếm, IoUTracker, rule sự kiện, chống trùng, cấu hình, ánh xạ nhãn, bộ đánh giá) và integration (pipeline với adapter giả, reader video AVI tự tạo, worker + SQLite tạm, API HTTP). Chi tiết: [tests/README.md](tests/README.md).
 - **Không cần** GPU, checkpoint hay video thật. Test API cần FastAPI; test video bị skip có báo lý do nếu thiếu codec.
-- **Kịch bản T01–T24:** [Docs/11_testing_strategy.md](Docs/11_testing_strategy.md). T01–T09, T12, T18 có test synthetic; T17, T22 mới có xử lý lỗi trong mã, chưa nghiệm thu đầy đủ; T10–T11, T13–T16, T19–T21, T23–T24 chưa thực hiện. Chưa có CI tự động.
+- **Kịch bản T01–T24:** [docs/11_testing_strategy.md](docs/11_testing_strategy.md). T01–T09, T12, T18 có test synthetic; T17, T22 mới có xử lý lỗi trong mã, chưa nghiệm thu đầy đủ; T10–T11, T13–T16, T19–T21, T23–T24 chưa thực hiện. Chưa có CI tự động.
 
 ## 10. Cấu trúc repository
 
@@ -296,12 +302,12 @@ python -m pytest tests/unit  # chỉ unit test
 ├── 📂 evaluation/         # Bộ đánh giá sự kiện TP/FP/FN/P/R/F1 + ví dụ synthetic
 ├── 📂 experiments/        # Cấu hình thí nghiệm (E03 là kế hoạch, chưa chạy)
 ├── 📂 datasets/           # manifest.csv và splits/ (chưa có dữ liệu thật)
-├── 📂 scripts/            # CLI: run_offline, serve_api, evaluate_events
+├── 📂 scripts/            # CLI: check_env, run_offline, serve_api, evaluate_events
 ├── 📂 tests/              # unit/ và integration/ (pytest, synthetic)
 ├── 📂 frontend/           # index.html: mô phỏng bố cục giao diện, chưa nối API
-├── 📂 Docs/               # Tài liệu 00–17, implementation-status, ma trận truy vết, project-management/
-├── 📂 issue-drafts/       # 18 bản nháp công việc AIT-001…AIT-018
-├── 📂 Promts/             # Prompt dùng để sinh tài liệu/bootstrap/README
+├── 📂 docs/               # Tài liệu 00–17, implementation-status, ma trận truy vết, project-management/ (quy tắc issue)
+├── 📂 issue-drafts/       # 18 bản nháp issue AIT-001…AIT-018 (xem README trong thư mục)
+├── 📂 prompts/            # Prompt 01–04 dựng dự án: generic/ (khung) và traffic-ai/ (riêng đồ án)
 ├── 📂 assets/             # banner, logo, workflow, chữ ký (SVG)
 ├── 📂 .github/            # Mẫu issue và pull request (chưa có workflow CI)
 ├── 📄 requirements.txt    # Dependency runtime và test
@@ -314,7 +320,7 @@ python -m pytest tests/unit  # chỉ unit test
 
 ## 11. Roadmap
 
-Roadmap tham khảo **24 tuần**, chi tiết tại [Docs/10_implementation_roadmap.md](Docs/10_implementation_roadmap.md). Tuần lịch không phản ánh tiến độ thực tế; trạng thái lấy theo mã đã có.
+Roadmap tham khảo **24 tuần**, chi tiết tại [docs/10_implementation_roadmap.md](docs/10_implementation_roadmap.md). Tuần lịch không phản ánh tiến độ thực tế; trạng thái lấy theo mã đã có.
 
 | Mốc | Phạm vi | Đã đạt | Việc tiếp theo |
 |---|---|---|---|
@@ -322,7 +328,7 @@ Roadmap tham khảo **24 tuần**, chi tiết tại [Docs/10_implementation_road
 | **M2** (tuần 9–16) | Mũ/liên kết, sai làn, OCR, UI, analytics, RTSP | Chưa bắt đầu | Theo [issue-drafts/](issue-drafts/) AIT-010…AIT-014, AIT-016 |
 | **M3** (tuần 17–24) | Hình học/tốc độ, runtime, broker/WebRTC, Compose/CI, đánh giá, báo cáo | Chưa bắt đầu | AIT-015, AIT-017, AIT-018 |
 
-Với nhóm một người, thứ tự ưu tiên là: hoàn tất M1 trên dữ liệu thật (E03/E04) trước, rồi mới mở rộng M2. Các FR chưa làm vẫn nằm trong backlog với trạng thái ở [mục 2](#2-tính-năng-và-trạng-thái). Danh mục công việc, nhãn và mốc: [Docs/project-management/](Docs/project-management/).
+Với nhóm một người, thứ tự ưu tiên là: hoàn tất M1 trên dữ liệu thật (E03/E04) trước, rồi mới mở rộng M2. Các FR chưa làm vẫn nằm trong backlog với trạng thái ở [mục 2](#2-tính-năng-và-trạng-thái). Danh mục công việc, nhãn và mốc: [docs/project-management/](docs/project-management/).
 
 ## 12. Giới hạn và thông tin dự án
 
@@ -331,7 +337,7 @@ Với nhóm một người, thứ tự ưu tiên là: hoàn tất M1 trên dữ 
 - Chỉ nhắm **ban ngày, thời tiết thuận lợi, một camera cố định**; ban đêm, mưa, che khuất nặng và đông đặc chưa được xét.
 - Chưa có số đo chất lượng nào trên video thật; mọi kết quả hiện có là kiểm thử logic synthetic.
 - Không xử phạt tự động, không định danh xuyên camera, không cảnh báo quá tốc độ.
-- API chưa xác thực: chỉ chạy cục bộ (`127.0.0.1`). Các rủi ro và cam kết quyền riêng tư: [Docs/14_security_privacy_and_responsible_ai.md](Docs/14_security_privacy_and_responsible_ai.md).
+- API chưa xác thực: chỉ chạy cục bộ (`127.0.0.1`). Các rủi ro và cam kết quyền riêng tư: [docs/14_security_privacy_and_responsible_ai.md](docs/14_security_privacy_and_responsible_ai.md).
 - Dữ liệu dùng cho thí nghiệm phải có quyền sử dụng/đồng ý thu thập, ghi trong cột `license_or_consent` của manifest.
 
 **Demo:** chưa có video demo hay ảnh chụp từ ứng dụng thật. Banner và [frontend/index.html](frontend/index.html) là hình **minh họa**.

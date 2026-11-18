@@ -17,6 +17,6 @@
 ## 📋 Checklist Hoàn thành (Definition of Done)
 - [ ] Mã nguồn tuân thủ coding conventions và hợp đồng dữ liệu Pydantic
 - [ ] Đã bổ sung / cập nhật kiểm thử tự động tương ứng
-- [ ] Đã cập nhật tài liệu liên quan trong thư mục `Docs/` nếu có thay đổi kiến trúc hoặc hợp đồng
+- [ ] Đã cập nhật tài liệu liên quan trong thư mục `docs/` nếu có thay đổi kiến trúc hoặc hợp đồng
 - [ ] Không chứa thông tin bí mật (API keys, secrets, video nhạy cảm)
 

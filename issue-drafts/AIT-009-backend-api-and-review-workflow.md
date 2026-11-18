@@ -5,7 +5,7 @@
 - **Priority:** P0
 - **Milestone:** M1
 - **Traceability:** FR15, FR16, FR18
-- **Source of Truth:** Đề cương v3.1 Mục 3.1; Docs/13_api_and_interface_contracts.md; Docs/04_system_architecture.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1; docs/13_api_and_interface_contracts.md; docs/04_system_architecture.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng hệ thống REST API với FastAPI, quản lý cơ sở dữ liệu
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1; Docs/13_api_and_interface_contracts.md; Docs/04_system_architecture.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1; docs/13_api_and_interface_contracts.md; docs/04_system_architecture.md
 - **Mã yêu cầu (FR/E/T):** `FR15, FR16, FR18`
 - **Thành phần kiến trúc:** area:backend
 
@@ -75,8 +75,8 @@ Khóa cơ sở dữ liệu khi worker ghi sự kiện đồng thời với API �
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/13_api_and_interface_contracts.md`
-- `Docs/04_system_architecture.md`
+- `docs/13_api_and_interface_contracts.md`
+- `docs/04_system_architecture.md`
 
 ## 13. Definition of Done
 - [ ] Các API endpoint tuân thủ tài liệu đặc tả OpenAPI/Swagger.

@@ -5,7 +5,7 @@
 - **Priority:** P0
 - **Milestone:** M1
 - **Traceability:** FR01, FR18; T12
-- **Source of Truth:** Đề cương v3.1 Mục 3.1; Docs/04_system_architecture.md; Docs/13_api_and_interface_contracts.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1; docs/04_system_architecture.md; docs/13_api_and_interface_contracts.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng và đóng gói toàn bộ các schema dữ liệu cốt lõi (Frame
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1; Docs/04_system_architecture.md; Docs/13_api_and_interface_contracts.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1; docs/04_system_architecture.md; docs/13_api_and_interface_contracts.md
 - **Mã yêu cầu (FR/E/T):** `FR01, FR18; T12`
 - **Thành phần kiến trúc:** area:contracts
 
@@ -75,9 +75,9 @@ Trôi lệch định dạng timestamp giữa video MP4 (microseconds) và camera
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/04_system_architecture.md`
-- `Docs/13_api_and_interface_contracts.md`
-- `Docs/requirements-traceability.csv`
+- `docs/04_system_architecture.md`
+- `docs/13_api_and_interface_contracts.md`
+- `docs/requirements-traceability.csv`
 
 ## 13. Definition of Done
 - [ ] Toàn bộ Acceptance Criteria được thỏa mãn.

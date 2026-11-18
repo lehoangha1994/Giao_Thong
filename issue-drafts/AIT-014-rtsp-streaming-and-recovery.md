@@ -5,7 +5,7 @@
 - **Priority:** P1
 - **Milestone:** M2
 - **Traceability:** FR02; E09; T19, T21
-- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E09); Docs/01_requirements.md; Docs/04_system_architecture.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1 & Mục 4 (E09); docs/01_requirements.md; docs/04_system_architecture.md
 
 ---
 
@@ -17,7 +17,7 @@ Xây dựng RTSPVideoSource hỗ trợ kết nối luồng camera mạng, phát 
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1 & Mục 4 (E09)`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E09); Docs/01_requirements.md; Docs/04_system_architecture.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1 & Mục 4 (E09); docs/01_requirements.md; docs/04_system_architecture.md
 - **Mã yêu cầu (FR/E/T):** `FR02; E09; T19, T21`
 - **Thành phần kiến trúc:** area:streaming
 
@@ -69,8 +69,8 @@ FFmpeg/OpenCV bị treo vô tận khi socket RTSP bị đóng băng; bắt buộ
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/01_requirements.md`
-- `Docs/15_troubleshooting_and_operations.md`
+- `docs/01_requirements.md`
+- `docs/15_troubleshooting_and_operations.md`
 
 ## 13. Definition of Done
 - [ ] Module RTSP tự phục hồi hoạt động ổn định.

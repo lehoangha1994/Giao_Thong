@@ -5,7 +5,7 @@
 - **Priority:** P1
 - **Milestone:** M2
 - **Traceability:** FR17; T23
-- **Source of Truth:** Đề cương v3.1 Mục 3.1; Docs/14_security_privacy_and_responsible_ai.md; Docs/13_api_and_interface_contracts.md
+- **Source of Truth:** Đề cương v3.1 Mục 3.1; docs/14_security_privacy_and_responsible_ai.md; docs/13_api_and_interface_contracts.md
 
 ---
 
@@ -17,7 +17,7 @@ Tích hợp xác thực JWT, phân quyền RBAC vào các API endpoint nhạy c�
 
 ## 3. Source of Truth
 - **Tài liệu nguồn:** `Đề cương v3.1 Mục 3.1`
-- **Mục / Chương:** Đề cương v3.1 Mục 3.1; Docs/14_security_privacy_and_responsible_ai.md; Docs/13_api_and_interface_contracts.md
+- **Mục / Chương:** Đề cương v3.1 Mục 3.1; docs/14_security_privacy_and_responsible_ai.md; docs/13_api_and_interface_contracts.md
 - **Mã yêu cầu (FR/E/T):** `FR17; T23`
 - **Thành phần kiến trúc:** area:backend
 
@@ -71,7 +71,7 @@ Lộ secret key mã hóa JWT; bắt buộc đọc SECRET_KEY từ biến môi tr
 
 ## 12. Documentation Requirements
 Cần cập nhật các tài liệu sau khi hoàn thành:
-- `Docs/14_security_privacy_and_responsible_ai.md`
+- `docs/14_security_privacy_and_responsible_ai.md`
 
 ## 13. Definition of Done
 - [ ] RBAC hoạt động đầy đủ trên các nhóm API.

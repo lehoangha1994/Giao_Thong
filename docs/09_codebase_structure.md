@@ -88,7 +88,7 @@ Giao_Thong/
 │   ├── unit/                       # Contracts, config, IoU, labels, rules, metrics
 │   ├── integration/                # Pipeline, nguồn video, worker và API với DB tạm
 │   └── README.md                   # Cách chạy và phạm vi được kiểm chứng
-├── Docs/                           # Thiết kế, hiện trạng và sơ đồ này
+├── docs/                           # Thiết kế, hiện trạng và sơ đồ này
 ├── issue-drafts/                   # Backlog phát triển các nhóm FR/E/T
 ├── storage/                        # Video, model, DB, artifact sinh ra; gitignore
 ├── .env.example                    # Tên biến và giá trị phát triển, không có bí mật thật
