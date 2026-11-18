@@ -75,7 +75,7 @@
       🔍 Tự động phát hiện phương tiện · Nhận thức đa đối tượng YOLO
     </text>
     <text x="0" y="192" class="font-sans tagline">
-      🚦 Theo dõi quỹ đạo ByteTrack · Phát hiện vượt đèn đỏ &amp; đi ngược chiều
+      🚦 Theo dõi quỹ đạo · Nghi vấn vượt đèn đỏ &amp; đi ngược chiều
     </text>
     <text x="0" y="219" class="font-sans tagline">
       📸 Đóng gói bằng chứng (Ảnh + Clip) · Kiểm duyệt vi phạm trên Web API
@@ -87,13 +87,13 @@
       <g transform="translate(0, 0)">
         <rect x="0" y="0" width="105" height="30" rx="8" fill="#FFFFFF" stroke="#3BB8C3" stroke-width="1.5" filter="url(#softShadow)"/>
         <circle cx="14" cy="15" r="4" fill="#F28C1B"/>
-        <text x="26" y="20" class="font-sans chip-text">YOLOv11</text>
+        <text x="26" y="20" class="font-sans chip-text">YOLO</text>
       </g>
       <!-- Chip 2 -->
       <g transform="translate(115, 0)">
         <rect x="0" y="0" width="110" height="30" rx="8" fill="#FFFFFF" stroke="#3BB8C3" stroke-width="1.5" filter="url(#softShadow)"/>
         <circle cx="14" cy="15" r="4" fill="#3BB8C3"/>
-        <text x="26" y="20" class="font-sans chip-text">ByteTrack</text>
+        <text x="26" y="20" class="font-sans chip-text">IoU Tracker</text>
       </g>
       <!-- Chip 3 -->
       <g transform="translate(235, 0)">
@@ -105,13 +105,13 @@
       <g transform="translate(340, 0)">
         <rect x="0" y="0" width="110" height="30" rx="8" fill="#FFFFFF" stroke="#3BB8C3" stroke-width="1.5" filter="url(#softShadow)"/>
         <circle cx="14" cy="15" r="4" fill="#F28C1B"/>
-        <text x="26" y="20" class="font-sans chip-text">PostgreSQL</text>
+        <text x="26" y="20" class="font-sans chip-text">SQLite</text>
       </g>
       <!-- Chip 5 -->
       <g transform="translate(460, 0)">
         <rect x="0" y="0" width="95" height="30" rx="8" fill="#FFFFFF" stroke="#3BB8C3" stroke-width="1.5" filter="url(#softShadow)"/>
         <circle cx="14" cy="15" r="4" fill="#3BB8C3"/>
-        <text x="26" y="20" class="font-sans chip-text">Docker</text>
+        <text x="26" y="20" class="font-sans chip-text">Pytest</text>
       </g>
     </g>
   </g>
@@ -184,8 +184,8 @@
     <!-- Metrics Overlay HUD -->
     <g transform="translate(20, 205)">
       <rect x="0" y="0" width="115" height="42" rx="6" fill="#0E4A63" opacity="0.85"/>
-      <text x="8" y="16" font-family="'Segoe UI', sans-serif" font-size="9px" font-weight="600" fill="#3BB8C3">FPS: 32.4 · CPU 18%</text>
-      <text x="8" y="32" font-family="'Segoe UI', sans-serif" font-size="9px" font-weight="700" fill="#FFB547">EVENTS: 14 DETECTED</text>
+      <text x="8" y="16" font-family="'Segoe UI', sans-serif" font-size="9px" font-weight="600" fill="#3BB8C3">MINH HỌA GIAO DIỆN</text>
+      <text x="8" y="32" font-family="'Segoe UI', sans-serif" font-size="9px" font-weight="700" fill="#FFB547">KHÔNG PHẢI SỐ ĐO</text>
     </g>
   </g>
 

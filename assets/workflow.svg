@@ -94,7 +94,7 @@
     <circle cx="80" cy="22" r="14" fill="#3BB8C3" opacity="0.25"/>
     <text x="80" y="26" class="wf-step">STAGE 03</text>
     <text x="80" y="60" class="wf-title">Tracking &amp; Passage</text>
-    <text x="80" y="80" class="wf-desc">ByteTrack / IoU MOT</text>
+    <text x="80" y="80" class="wf-desc">IoU Tracker baseline</text>
     <text x="80" y="98" class="wf-desc">Cắt vạch LineCrossing</text>
     <text x="80" y="116" class="wf-desc">Bộ đếm PassageCounter</text>
   </g>
@@ -122,7 +122,7 @@
     <text x="80" y="60" class="wf-title">Evidence Builder</text>
     <text x="80" y="80" class="wf-desc">Ảnh chú thích Full HD</text>
     <text x="80" y="98" class="wf-desc">Ảnh crop phương tiện</text>
-    <text x="80" y="116" class="wf-desc">Video clip MP4 5–7s</text>
+    <text x="80" y="116" class="wf-desc">Clip ngữ cảnh MP4</text>
   </g>
 
   <!-- STAGE 6: Review & API -->
@@ -132,8 +132,8 @@
     <circle cx="80" cy="22" r="14" fill="#F28C1B" opacity="0.25"/>
     <text x="80" y="26" class="wf-step">STAGE 06</text>
     <text x="80" y="60" class="wf-title">Review &amp; API</text>
-    <text x="80" y="80" class="wf-desc">FastAPI + PostgreSQL</text>
-    <text x="80" y="98" class="wf-desc">Duyệt Confirmed/Dismissed</text>
+    <text x="80" y="80" class="wf-desc">FastAPI + SQLite</text>
+    <text x="80" y="98" class="wf-desc">Duyệt approved/dismissed</text>
     <text x="80" y="116" class="wf-desc">Báo cáo &amp; Web UI</text>
   </g>
 
