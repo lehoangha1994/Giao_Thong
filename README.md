@@ -166,6 +166,26 @@ Ranh giới thật trong mã: `processing/` không phụ thuộc FastAPI hay SQL
 
 **Điều kiện tiên quyết:** Windows 10/11 hoặc Linux 64-bit; Python **3.13** (đã kiểm tra với 3.13.9 trên Windows; 3.12 chưa kiểm tra); không bắt buộc GPU. Cấu hình chi tiết: [docs/08_environment_and_setup.md](docs/08_environment_and_setup.md).
 
+### ⚡ Cách nhanh nhất: một file chạy chung
+
+| Hệ điều hành | Cách chạy |
+|---|---|
+| Windows | Nhấp đúp **`run.bat`**, hoặc gõ `run.bat` trong terminal tại thư mục gốc |
+| Linux/macOS | `chmod +x run.sh` (một lần), rồi `./run.sh` |
+
+Lần đầu, file tự tìm Python 3.12+, tạo `.venv`, cài `requirements.txt` (5–15 phút vì torch/ultralytics) và tạo `.env` từ mẫu. Những lần sau chỉ cài lại khi `requirements.txt` thay đổi. Sau đó hiện menu:
+
+```text
+1. Kiểm tra môi trường        5. Chạy thử bộ đánh giá (dữ liệu mẫu)
+2. Chạy kiểm thử (pytest)     6. Mở giao diện mô phỏng
+3. Bật API + worker           7. Cài lại thư viện
+4. Phân tích một video        0. Thoát
+```
+
+Cũng có thể gọi thẳng một lệnh, ví dụ `run.bat test`, `run.bat api`, `run.bat video --video storage/uploads/clip.mp4`. Xem tất cả bằng `run.bat --help`. Logic nằm trong [run.py](run.py); các bước thủ công bên dưới cho kết quả tương đương.
+
+### Các bước thủ công
+
 **Bước 1: Tạo môi trường và cài dependency**
 
 ```powershell
@@ -310,6 +330,7 @@ python -m pytest tests/unit  # chỉ unit test
 ├── 📂 prompts/            # Prompt 01–04 dựng dự án: generic/ (khung) và traffic-ai/ (riêng đồ án)
 ├── 📂 assets/             # banner, logo, workflow, chữ ký (SVG)
 ├── 📂 .github/            # Mẫu issue và pull request (chưa có workflow CI)
+├── 📄 run.bat / run.sh    # File chạy chung: tạo .venv, cài thư viện, mở menu (logic trong run.py)
 ├── 📄 requirements.txt    # Dependency runtime và test
 ├── 📄 pyproject.toml      # Cấu hình pytest
 ├── 📄 .env.example        # Biến môi trường mẫu

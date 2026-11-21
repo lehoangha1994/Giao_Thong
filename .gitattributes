@@ -1,0 +1,3 @@
+# Giữ kiểu xuống dòng đúng cho script chạy trên từng hệ điều hành.
+*.bat text eol=crlf
+*.sh  text eol=lf

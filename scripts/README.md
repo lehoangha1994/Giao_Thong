@@ -1,6 +1,6 @@
 # Các lệnh thao tác dự án
 
-Chạy từ gốc repository bằng Python trong môi trường dự án.
+Chạy từ gốc repository bằng Python trong môi trường dự án. Cách đơn giản nhất là dùng `run.bat` (Windows) hoặc `./run.sh` (Linux/macOS) ở gốc repository: chúng tự chuẩn bị `.venv` rồi gọi các lệnh dưới đây qua menu.
 
 | Lệnh | Vai trò | Đầu vào cần có |
 |---|---|---|
